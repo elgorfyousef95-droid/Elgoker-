@@ -125,8 +125,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 /* JOKER CINEMATIC VISUAL SYSTEM */
 :root{--bg:#07060b;--panel:#111019;--panel2:#191521;--line:#403044;--text:#fbf8ff;--muted:#b5aabd;--purple:#bd73ff;--purple2:#6d2bb5;--green:#c7f36a;--red:#ff526f;--gold:#f6c86f}
 body{background:#07060b}#splash{background:#050409}
-.splash-bg{background:radial-gradient(ellipse at 50% 42%,#8c1c5530,transparent 27%),radial-gradient(ellipse at 18% 70%,#8c3dce36,transparent 35%),linear-gradient(115deg,#050409f5 4%,#120817d9 47%,#070b0af0 100%),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2200&q=90') center/cover;transform:scale(1.08);animation:splashZoom 7s cubic-bezier(.2,.7,.2,1) forwards}
-.splash-bg:before{content:'';position:absolute;inset:-5%;background:url('joker.svg') center 48%/min(68vw,580px) auto no-repeat;opacity:.22;filter:drop-shadow(0 0 45px #a73cff);animation:maskReveal 7s ease both}
+.splash-bg{background:radial-gradient(ellipse at 50% 42%,#8c1c5530,transparent 27%),radial-gradient(ellipse at 18% 70%,#8c3dce36,transparent 35%),linear-gradient(115deg,#050409f5 4%,#120817d9 47%,#070b0af0 100%),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2200&q=90') center/cover;transform:scale(1.08);animation:splashZoom 5s cubic-bezier(.2,.7,.2,1) forwards}
+.splash-bg:before{content:'';position:absolute;inset:-5%;background:url('joker.svg') center 48%/min(68vw,580px) auto no-repeat;opacity:.22;filter:drop-shadow(0 0 45px #a73cff);animation:maskReveal 5s ease both}
 .splash-bg:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 4px,#fff00008 5px,transparent 6px),linear-gradient(90deg,transparent 48%,#bdf36a12 50%,transparent 52%);mix-blend-mode:screen;opacity:.65}
 .splash-grid{background-image:linear-gradient(#c58aff10 1px,transparent 1px),linear-gradient(90deg,#c58aff10 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at center,#000 0,transparent 78%)}
 .joker-mark{width:clamp(118px,22vw,164px);height:clamp(118px,22vw,164px);border-radius:38px;border:1px solid #d7a5ff99;background:linear-gradient(145deg,#31123cbb,#0b0b12dd);box-shadow:0 0 100px #a03cff55,inset 0 0 50px #b8f36a0c;overflow:hidden}.joker-mark img{width:92%;height:92%;object-fit:contain;filter:drop-shadow(0 0 24px #a943ff88)}
@@ -157,7 +157,7 @@ body{background:#07060b}#splash{background:#050409}
 <body>
 <div id="splash">
  <div class="splash-bg"></div><div class="splash-grid"></div>
- <div class="splash-content"><div class="joker-mark"><img src="joker.svg" alt="JOKER SECURITY"></div><h1>JOKER</h1><p>SECURITY · DIGITAL PROTECTION CENTER</p><div class="splash-line"><span></span></div></div>
+ <div class="splash-content"><div class="joker-mark"><img src="joker.svg" alt="JOKER SECURITY"></div><h1>JOKER</h1><p>SECURITY · DIGITAL PROTECTION CENTER</p><div style="margin:-14px 0 24px;color:#d8c9e5;font-size:12px;letter-spacing:1px">الوعي هو خط الدفاع الأول</div><div class="splash-line"><span></span></div></div>
 </div>
 
 <section id="authScreen" class="screen auth-screen">
