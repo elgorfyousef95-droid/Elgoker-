@@ -324,7 +324,7 @@ function normalizePhone(value){let p=String(value||"").replace(/[\s().-]/g,"");i
 function internalEmail(phone){return phone.replace(/^\+/,"")+"@phone.joker.invalid";}
 function showScreen(id){["authScreen","onboardingScreen","appScreen"].forEach(x=>$(x).classList.toggle("active",x===id));$("mobileNav").classList.toggle("hidden",id!=="appScreen");}
 function setAuthMode(mode){authMode=mode;const signup=mode==="signup";$("loginTab").classList.toggle("active",!signup);$("signupTab").classList.toggle("active",signup);$("authEyebrow").textContent=signup?"CREATE YOUR SECURITY ID":"WELCOME BACK";$("authTitle").textContent=signup?"أنشئ حساب الحماية":"مرحبًا بعودتك";$("authDescription").textContent=signup?"أنشئ حسابك برقم الهاتف وكلمة المرور فقط.":"ادخل إلى مركز الحماية الخاص بك."; $("authConfirmWrap").classList.toggle("hidden",!signup);$("authPassword").autocomplete=signup?"new-password":"current-password";$("authSubmit").textContent=signup?"إنشاء الحساب":"تسجيل الدخول";$("authMessage").classList.add("hidden");}
-$("loginTab").onclick=()=>setAuthMode("login");$("signupTab").onclick=()=>setAuthMode("signup");
+$("loginTab").onclick=()=>setAuthMode("login");$("signupTab").onclick=()=>setAuthMode("signup");$("authExistingLogin").onclick=()=>{setAuthMode("login");$("authPhone").focus();};
 async function ensureProfile(user){const {error}=await db.from("profiles").upsert({id:user.id,phone:user.user_metadata?.phone||user.phone||null,display_name:user.user_metadata?.phone||user.phone||"مستخدم"},{onConflict:"id"});if(error)console.warn("Profile sync:",error.message);}
 async function submitAuth(){
  const phone=normalizePhone($("authPhone").value),password=$("authPassword").value;
@@ -335,7 +335,7 @@ async function submitAuth(){
  try{
   if(authMode==="signup"){
    const {data,error}=await db.functions.invoke("phone-password-auth",{body:{phone,password}});
-   if(error||!data?.success){showAuthMessage(data?.message||"تعذر إنشاء الحساب. حاول مرة أخرى.",true);return;}
+   if(error||!data?.success){const already=error?.context?.status===409||data?.error==="account_exists";if(already){setAuthMode("login");$("authPhone").value=phone;showAuthMessage("الرقم مسجل بالفعل. سجّل الدخول بدل إنشاء حساب جديد.",true);$("authExistingLogin").style.display="block";return;}showAuthMessage(data?.message||"تعذر إنشاء الحساب. حاول مرة أخرى.",true);return;}
   }
   const {data,error}=await db.auth.signInWithPassword({email:internalEmail(phone),password});
   if(error){showAuthMessage("تعذر تسجيل الدخول. راجع رقم الهاتف وكلمة المرور.",true);return;}
