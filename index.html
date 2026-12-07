@@ -144,7 +144,7 @@ document.getElementById("scanBtn").onclick=async()=>{
  if(u.username||u.password)flags.push("يحتوي الرابط على بيانات دخول مضمنة.");
  if(u.hostname.includes("xn--"))flags.push("اسم النطاق يستخدم ترميزًا دوليًا قد يخفي تشابهًا بصريًا.");
  if(u.hostname.split(".").length>4)flags.push("اسم النطاق يحتوي على مستويات فرعية كثيرة.");
- if(/\\d{1,3}(\\.\\d{1,3}){3}/.test(u.hostname))flags.push("الرابط يستخدم عنوان IP بدل اسم نطاق معروف.");
+ if(/\d{1,3}(\.\d{1,3}){3}/.test(u.hostname))flags.push("الرابط يستخدم عنوان IP بدل اسم نطاق معروف.");
  if(u.hostname.length>55)flags.push("اسم النطاق طويل بشكل غير معتاد.");
  const suspicious=/(login|verify|secure|account|password|wallet|gift|free|update|confirm)/i.test(u.href);
  if(suspicious)flags.push("الرابط يتضمن كلمات شائعة في رسائل التصيد؛ هذا مؤشر وليس دليلًا.");
