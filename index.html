@@ -223,4 +223,15 @@ window.addEventListener("focus",checkCurrentDeviceAccess);
 const oldRenderAuth=renderAuth;
 renderAuth=function(user){oldRenderAuth(user);if(user)setTimeout(registerCurrentDevice,0);else{const box=document.getElementById("myDevices");if(box)box.innerHTML="<p class='muted'>سجّل الدخول لعرض أجهزتك.</p>";}};
 </script>
-\n</body></html>
+\n<script>
+document.getElementById("homeScanBtn").onclick=()=>{
+ const value=document.getElementById("homeUrlInput").value.trim();
+ if(!value){document.getElementById("homeUrlInput").focus();return;}
+ document.getElementById("urlInput").value=value;
+ document.querySelector('[data-go="scan"]').click();
+ document.getElementById("scanBtn").click();
+};
+document.getElementById("homeUrlInput").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("homeScanBtn").click();});
+document.getElementById("homeUrlInput").addEventListener("paste",()=>setTimeout(()=>{if(document.getElementById("homeUrlInput").value.trim())document.getElementById("homeScanBtn").click();},100));
+</script>
+</body></html>
