@@ -28,7 +28,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .splash-line{height:3px;width:min(240px,65vw);background:#ffffff18;border-radius:9px;margin:auto;overflow:hidden}
 .splash-line span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--green));animation:loadbar 5s linear forwards}
 @keyframes loadbar{to{width:100%}}@keyframes splashZoom{to{transform:scale(1.15)}}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.screen{display:none;min-height:100vh;min-height:100dvh}.screen.active{display:block}
+.screen{display:none;min-height:100vh;min-height:100dvh}.screen.active{display:block}.screen.auth-screen.active{display:grid}
 .auth-screen{position:relative;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:22px;background:linear-gradient(120deg,#080710f0,#100b1be8 55%,#07130fe8),url("https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=2200&q=90") center/cover fixed}
 .auth-wrap{width:min(460px,100%);position:relative}
 .auth-brand{text-align:center;margin-bottom:22px}
@@ -151,7 +151,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
  </div>
 </section>
 
-<section id="onboardingScreen" class="screen auth-screen hidden">
+<section id="onboardingScreen" class="screen auth-screen">
  <div class="auth-wrap" style="width:min(620px,100%)">
   <div class="auth-brand"><div class="brand-symbol">J</div><h1>أهلًا بك في جوكر</h1><p>جهّز مركز الحماية بالطريقة التي تناسبك</p></div>
   <div class="auth-card">
