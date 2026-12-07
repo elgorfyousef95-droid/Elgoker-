@@ -103,6 +103,7 @@ async function loadCloudChecklist(){
   if(!currentUser)return;
   const {data,error}=await db.from("security_checklists").select("item_key,is_completed").eq("user_id",currentUser.id).eq("checklist_key","baseline");
   if(error){console.warn("Checklist sync:",error.message);return;}
+  document.querySelectorAll("#mainChecklist input[data-i]").forEach(box=>{box.checked=false;localStorage.removeItem("joker-check-"+box.dataset.i);});
   data.forEach(row=>{const i=Number(row.item_key.replace("item_",""));const box=document.querySelector('#mainChecklist input[data-i="'+i+'"]');if(box){box.checked=row.is_completed;localStorage.setItem("joker-check-"+i,row.is_completed?"1":"0");}});
   updateProgress();
 }
