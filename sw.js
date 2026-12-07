@@ -1,5 +1,5 @@
 const BASE=new URL("./",self.location.href);
-const CACHE="joker-security-shell-v8";
+const CACHE="joker-security-shell-v9";
 const CORE=["./","./index.html","./auth.html","./dashboard.html","./scanner.html","./accounts.html","./devices.html","./devicecheck.html","./checklist.html","./emergency.html","./settings.html","./style.css","./app.js","./manifest.webmanifest","./joker.svg"].map(path=>new URL(path,BASE).href);
 const INDEX=new URL("./index.html",BASE).href;
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)));self.skipWaiting()});
