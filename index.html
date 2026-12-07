@@ -16,6 +16,19 @@
 <main>
 <section id="home" class="page active">
 <div class="hero"><div class="hero-content"><div class="eyebrow">YOUR DIGITAL SHIELD</div><h1>أمانك الرقمي<br><span style="color:var(--green)">تحت سيطرتك</span></h1><p>افحص الروابط المشبوهة، راجع أمان حساباتك، واتبع خطوات واضحة لحماية هاتفك وخصوصيتك.</p><button class="primary" data-go="scan">ابدأ فحص الأمان ←</button><div class="statusline"><i class="dot"></i> أدوات توعية وفحص أولي متاحة للجميع</div></div></div>
+
+<div class="panel" id="authPanel" style="margin:16px 0">
+  <div class="eyebrow">PRIVATE SECURITY SPACE</div>
+  <h3 id="authHeading">حسابك في JOKER SECURITY</h3>
+  <p id="authHint">أنشئ حسابًا لحفظ ملفك الأمني وإعداداتك.</p>
+  <div id="authFields">
+    <input id="authEmail" class="field" type="email" autocomplete="email" placeholder="البريد الإلكتروني" style="margin:5px 0">
+    <input id="authPassword" class="field" type="password" autocomplete="current-password" placeholder="كلمة المرور (8 أحرف على الأقل)" style="margin:5px 0">
+    <div class="row" style="margin-top:9px"><button class="primary" id="signInBtn">تسجيل الدخول</button><button class="secondary" id="signUpBtn">إنشاء حساب</button></div>
+  </div>
+  <div id="authUser" class="hidden"><div class="result good" id="authUserText"></div><button class="ghost" id="signOutBtn">تسجيل الخروج</button></div>
+  <div id="authMessage" class="result hidden" role="status" aria-live="polite"></div>
+</div>
 <div class="section-head"><div><h2>مركز الحماية</h2><p>اختر الأداة التي تريد استخدامها</p></div></div>
 <div class="grid">
 <button class="tile" data-go="scan"><div class="ico">⌕</div><h3>فحص الروابط</h3><p>تحليل مؤشرات الرابط قبل فتحه، واكتشاف العلامات المريبة.</p></button>
@@ -37,6 +50,24 @@
 <section id="about" class="page"><button class="ghost back" data-go="home">← الرئيسية</button><div class="panel"><h2>عن JOKER SECURITY</h2><p>منصة توعية وأدوات أولية لمساعدة المستخدمين على فهم مخاطر الروابط، ومراجعة إعدادات حماية أجهزتهم وحساباتهم.</p><p>Created by <b>Yousef Elgorf</b></p><div class="notice">المنصة لا تتجسس على الأجهزة، ولا تكشف كل أنواع الاختراق عن بُعد، ولا يمكنها إلغاء جلسات الحسابات نيابة عنك دون تكامل رسمي وموافقة صريحة.</div></div></section>
 </main><div class="footer">JOKER SECURITY © 2026 · Protect your privacy</div></div>
 <nav class="bottom"><div class="nav"><button class="active" data-go="home"><span>⌂</span>الرئيسية</button><button data-go="scan"><span>⌕</span>فحص رابط</button><button data-go="device"><span>▣</span>الهاتف</button><button data-go="accounts"><span>◎</span>الحسابات</button><button data-go="emergency"><span>⚑</span>الطوارئ</button></div></nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://mguvpsbobomeguxddjfe.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_9OUHuojRHnP9W3sPv6frYg_p3DgrJup";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let currentUser=null;
+const authMessage=document.getElementById("authMessage");
+function showAuthMessage(message,isError=false){authMessage.textContent=message;authMessage.classList.remove("hidden","good","bad");authMessage.classList.add("result",isError?"bad":"good");}
+function renderAuth(user){currentUser=user;document.getElementById("authFields").classList.toggle("hidden",!!user);document.getElementById("authUser").classList.toggle("hidden",!user);document.getElementById("authHeading").textContent=user?"حسابك متصل":"حسابك في JOKER SECURITY";document.getElementById("authHint").textContent=user?"ملفك الأمني متصل بقاعدة البيانات المستقلة.":"أنشئ حسابًا لحفظ ملفك الأمني وإعداداتك.";if(user)document.getElementById("authUserText").textContent="تم تسجيل الدخول: "+user.email;}
+async function ensureProfile(user){const {error}=await db.from("profiles").upsert({id:user.id,display_name:(user.email||"مستخدم").split("@")[0]},{onConflict:"id"});if(error)console.warn("Profile sync:",error.message);}
+document.getElementById("signUpBtn").onclick=async()=>{const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value;if(!email||password.length<8){showAuthMessage("اكتب بريدًا صحيحًا وكلمة مرور من 8 أحرف على الأقل.",true);return;}const {data,error}=await db.auth.signUp({email,password});if(error){showAuthMessage(error.message,true);return;}if(data.session){await ensureProfile(data.user);renderAuth(data.user);showAuthMessage("تم إنشاء الحساب وتسجيل الدخول.");}else showAuthMessage("تم إرسال طلب التسجيل. راجع بريدك لتأكيد الحساب ثم سجّل الدخول.");};
+document.getElementById("signInBtn").onclick=async()=>{const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value;if(!email||!password){showAuthMessage("اكتب البريد الإلكتروني وكلمة المرور.",true);return;}const {data,error}=await db.auth.signInWithPassword({email,password});if(error){showAuthMessage("تعذر تسجيل الدخول. راجع البريد وكلمة المرور وإعدادات تأكيد البريد.",true);return;}await ensureProfile(data.user);renderAuth(data.user);showAuthMessage("تم تسجيل الدخول بنجاح.");};
+document.getElementById("signOutBtn").onclick=async()=>{const {error}=await db.auth.signOut();if(error){showAuthMessage("تعذر تسجيل الخروج.",true);return;}renderAuth(null);showAuthMessage("تم تسجيل الخروج.");};
+db.auth.onAuthStateChange((_event,session)=>{renderAuth(session?.user||null);if(session?.user)setTimeout(()=>ensureProfile(session.user),0);});
+db.auth.getSession().then(({data})=>{renderAuth(data.session?.user||null);if(data.session?.user)ensureProfile(data.session.user);});
+</script>
+
 <script>
 const services=[
 {name:"Google / Gmail",url:"https://myaccount.google.com/security",session:"https://myaccount.google.com/device-activity"},
