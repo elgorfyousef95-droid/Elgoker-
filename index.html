@@ -44,7 +44,7 @@
 <section id="scan" class="page"><button class="ghost back" data-go="home">← الرئيسية</button><div class="panel"><div class="eyebrow">LINK INSPECTOR</div><h2>فحص رابط مشبوه</h2><p>الصق الرابط هنا. سنفحص تركيب الرابط وبعض مؤشرات الخطر محليًا دون فتحه.</p><div class="row"><input id="urlInput" class="field" type="url" inputmode="url" placeholder="https://example.com" autocomplete="off"><button class="primary" id="scanBtn">افحص</button></div><div id="scanResult" aria-live="polite"></div><div id="scanHistory" class="result hidden"></div><div class="notice">هذا فحص أولي للعلامات الظاهرة فقط، وليس فحصًا شاملًا لمحتوى الموقع أو ضمانًا بأنه آمن. لا تفتح الرابط لمجرد أن النتيجة لا تعرض تحذيرًا.</div></div></section>
 <section id="device" class="page"><button class="ghost back" data-go="home">← الرئيسية</button><div class="panel"><div class="eyebrow">DEVICE CHECKUP</div><h2>فحص معلومات الجهاز</h2><p>المعلومات التالية يتيحها المتصفح فقط، ولا تعني وحدها وجود اختراق.</p><div id="deviceInfo" class="result"></div><h3 style="margin-top:22px">مراجعة أمان الهاتف</h3><div class="checklist"><label class="check"><input type="checkbox"> راجعت التطبيقات المثبتة وحذفت غير المعروف منها.</label><label class="check"><input type="checkbox"> راجعت أذونات الكاميرا والميكروفون والموقع.</label><label class="check"><input type="checkbox"> ثبتت تحديثات النظام والتطبيقات.</label><label class="check"><input type="checkbox"> فعّلت قفل الشاشة والمصادقة الثنائية.</label><label class="check"><input type="checkbox"> راجعت التطبيقات التي لها صلاحية تسهيلات الاستخدام.</label></div></div></section>
 <section id="accounts" class="page"><button class="ghost back" data-go="home">← الرئيسية</button><div class="panel"><div class="eyebrow">ACCOUNT PROTECTION</div><h2>حماية حساباتك</h2><p>افتح صفحات الأمان الرسمية بنفسك. لا نطلب كلمة المرور أو رمز التحقق ولا نقرأ بيانات حسابك.</p><div id="accountLinks"></div></div></section>
-<section id="sessions" class="page"><button class="ghost back" data-go="home">← الرئيسية</button><div class="panel"><div class="eyebrow">ACTIVE SESSIONS</div><h2>مراجعة الأجهزة والجلسات</h2><p>اختر الخدمة لفتح صفحة الأجهزة المسجلة. راجع كل جهاز وسجّل الخروج من أي جلسة لا تعرفها.</p><div id="sessionLinks"></div><div class="notice">لا تسمح واجهات الويب العامة لنا بقراءة كل جلسات حساباتك تلقائيًا. بيانات الجلسات تظهر داخل الخدمة الرسمية بعد تسجيل دخولك هناك.</div></div></section>
+<section id="sessions" class="page"><button class="ghost back" data-go="home">← الرئيسية</button><div class="panel"><div class="eyebrow">ACTIVE SESSIONS</div><h2>مراجعة الأجهزة والجلسات</h2><p>اختر الخدمة لفتح صفحة الأجهزة المسجلة. راجع كل جهاز وسجّل الخروج من أي جلسة لا تعرفها.</p><div id="sessionLinks"></div><div class="divider"></div><h3>أجهزة دخول JOKER SECURITY</h3><p>هنا تظهر المتصفحات التي سجلت الدخول إلى حسابك في JOKER SECURITY فقط. يمكنك إلغاء وصول أي جهاز آخر؛ وسيتم تسجيل خروجه عند اتصاله مجددًا.</p><div id="myDevices"><p class="muted">سجّل الدخول لعرض أجهزتك.</p></div><div class="notice">هذه القائمة لا تعرض جلسات Google أو WhatsApp أو التطبيقات الخارجية؛ راجع كل تطبيق من صفحته الرسمية.</div></div></section>
 <section id="emergency" class="page"><button class="ghost back" data-go="home">← الرئيسية</button><div class="panel"><div class="eyebrow">INCIDENT RESPONSE</div><h2>ماذا تفعل إذا شككت في اختراق؟</h2><div class="checklist"><label class="check"><input type="checkbox"> استخدم جهازًا موثوقًا لتغيير كلمة مرور البريد الأساسي.</label><label class="check"><input type="checkbox"> سجّل الخروج من الجلسات والأجهزة التي لا تعرفها.</label><label class="check"><input type="checkbox"> فعّل المصادقة الثنائية أو Passkeys.</label><label class="check"><input type="checkbox"> احذف التطبيقات غير الموثوقة وراجع صلاحياتها.</label><label class="check"><input type="checkbox"> حدّث نظام الهاتف وافحصه بأداة الحماية المدمجة أو موفر موثوق.</label><label class="check"><input type="checkbox"> تواصل مع شركة الاتصالات إذا شككت في تبديل الشريحة أو فقدان السيطرة على رقمك.</label></div><div class="notice">إذا كان هناك ابتزاز أو تهديد أو سرقة مالية، احتفظ بالأدلة وتواصل مع الجهات المختصة ومزود الخدمة فورًا.</div></div></section>
 <section id="checklist" class="page"><button class="ghost back" data-go="home">← الرئيسية</button><div class="panel"><div class="eyebrow">SECURITY SCORECARD</div><h2>قائمة تقوية الأمان</h2><p>حدد ما أنجزته لمتابعة تقدمك على هذا الجهاز.</p><div class="meter"><span id="progress"></span></div><b id="progressText">0 من 8 مكتمل</b><div class="checklist" id="mainChecklist" style="margin-top:16px"></div><p class="muted">يتم حفظ تقدم القائمة محليًا على هذا المتصفح فقط.</p></div></section>
 <section id="about" class="page"><button class="ghost back" data-go="home">← الرئيسية</button><div class="panel"><h2>عن JOKER SECURITY</h2><p>منصة توعية وأدوات أولية لمساعدة المستخدمين على فهم مخاطر الروابط، ومراجعة إعدادات حماية أجهزتهم وحساباتهم.</p><p>Created by <b>Yousef Elgorf</b></p><div class="notice">المنصة لا تتجسس على الأجهزة، ولا تكشف كل أنواع الاختراق عن بُعد، ولا يمكنها إلغاء جلسات الحسابات نيابة عنك دون تكامل رسمي وموافقة صريحة.</div></div></section>
@@ -129,4 +129,32 @@ document.querySelectorAll('[data-go="device"]').forEach(button=>button.addEventL
 }));
 </script>
 
-</body></html>
+
+<script>
+const DEVICE_TOKEN_KEY="joker-security-device-v1";
+function getDeviceToken(){let token=localStorage.getItem(DEVICE_TOKEN_KEY);if(!token){token=crypto.randomUUID();localStorage.setItem(DEVICE_TOKEN_KEY,token);}return token;}
+function deviceLabel(){return (navigator.userAgentData?.platform||navigator.platform||"جهاز غير معروف")+" · "+(navigator.userAgent.includes("Android")?"Android":navigator.userAgent.includes("iPhone")?"iPhone":navigator.userAgent.includes("Windows")?"Windows":"متصفح ويب");}
+async function registerCurrentDevice(){
+ if(!currentUser)return;
+ const token=getDeviceToken();
+ const {data,error}=await db.from("user_devices").upsert({user_id:currentUser.id,device_token:token,device_label:deviceLabel(),platform_name:navigator.platform||"Unknown",browser_name:navigator.userAgent.slice(0,240),last_seen_at:new Date().toISOString()},{onConflict:"user_id,device_token"}).select("is_revoked").single();
+ if(error){console.warn("Device session registration:",error.message);return;}
+ if(data?.is_revoked){await db.auth.signOut();showAuthMessage("تم إلغاء هذا الجهاز من قائمة الأجهزة المسجلة.");return;}
+ await renderMyDevices();
+}
+async function renderMyDevices(){
+ const box=document.getElementById("myDevices");if(!box)return;
+ if(!currentUser){box.innerHTML="<p class='muted'>سجّل الدخول لعرض أجهزتك.</p>";return;}
+ const {data,error}=await db.from("user_devices").select("id,device_token,device_label,last_seen_at,is_revoked").eq("user_id",currentUser.id).order("last_seen_at",{ascending:false});
+ if(error){box.textContent="تعذر تحميل قائمة الأجهزة.";return;}
+ const current=getDeviceToken();
+ box.innerHTML=data.length?data.map(d=>"<div class='service'><div><b>"+escapeCloudText(d.device_label)+(d.device_token===current?" · هذا الجهاز":"")+"</b><small>آخر نشاط: "+new Date(d.last_seen_at).toLocaleString("ar-EG")+(d.is_revoked?" · تم إلغاء الوصول":"")+"</small></div>"+(!d.is_revoked&&d.device_token!==current?"<button class='link revoke-device' data-device='"+d.id+"'>إلغاء الجهاز</button>":"")+"</div>").join(""):"<p>لا توجد أجهزة مسجلة حتى الآن.</p>";
+ box.querySelectorAll(".revoke-device").forEach(btn=>btn.onclick=async()=>{if(!confirm("هل تريد إلغاء وصول هذا الجهاز إلى حساب JOKER SECURITY؟"))return;const {error}=await db.from("user_devices").update({is_revoked:true}).eq("id",btn.dataset.device).eq("user_id",currentUser.id);if(error){showAuthMessage("تعذر إلغاء الجهاز.",true);return;}showAuthMessage("تم إلغاء الجهاز. سيُسجّل خروجه عند اتصاله مجددًا.");await renderMyDevices();});
+}
+async function checkCurrentDeviceAccess(){if(!currentUser)return;const {data,error}=await db.from("user_devices").select("is_revoked").eq("user_id",currentUser.id).eq("device_token",getDeviceToken()).maybeSingle();if(!error&&data?.is_revoked){await db.auth.signOut();showAuthMessage("تم إلغاء وصول هذا الجهاز إلى الحساب.");}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkCurrentDeviceAccess();});
+window.addEventListener("focus",checkCurrentDeviceAccess);
+const oldRenderAuth=renderAuth;
+renderAuth=function(user){oldRenderAuth(user);if(user)setTimeout(registerCurrentDevice,0);else{const box=document.getElementById("myDevices");if(box)box.innerHTML="<p class='muted'>سجّل الدخول لعرض أجهزتك.</p>";}};
+</script>
+\n</body></html>
