@@ -339,7 +339,7 @@ async function submitAuth(){
   }
   const {data,error}=await db.auth.signInWithPassword({email:internalEmail(phone),password});
   if(error){const raw=String(error.message||"");const low=raw.toLowerCase();let friendly="تعذر تسجيل الدخول. حاول مرة أخرى.";if(low.includes("invalid login credentials")||low.includes("invalid_credentials"))friendly="رقم الهاتف أو كلمة المرور غير صحيحة. تأكد من بيانات الحساب الذي أنشأته.";else if(low.includes("email not confirmed"))friendly="الحساب يحتاج تأكيدًا من إعدادات الخادم. تواصل مع مسؤول المنصة.";else if(low.includes("too many requests"))friendly="محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.";else if(low.includes("fetch")||low.includes("network"))friendly="تعذر الاتصال بخادم تسجيل الدخول. تحقق من الإنترنت وحاول مجددًا.";showAuthMessage(friendly,true);console.warn("JOKER sign-in failure:",error.code||"auth_error",raw);return;}
-  currentUser=data.user;await ensureProfile(currentUser);await startUserExperience(currentUser);
+  currentUser=data.user;showScreen("appScreen");$("userLabel").textContent=currentUser.user_metadata?.phone||currentUser.email?.replace("@phone.joker.invalid","")||"حسابك";goPage("dashboard");try{await ensureProfile(currentUser);}catch(profileError){console.warn("JOKER profile sync deferred:",profileError);}await startUserExperience(currentUser);
  }catch(e){showAuthMessage("حدث خطأ في الاتصال. حاول مرة أخرى.",true);}
  finally{btn.disabled=false;btn.textContent=authMode==="signup"?"إنشاء الحساب":"تسجيل الدخول";}
 }
@@ -355,10 +355,16 @@ async function loadConsents(user){
 }
 function populateOnboarding(){ $("onHistory").checked=scanHistoryConsent;$("onDevices").checked=deviceRegistryConsent;$("onChecklist").checked=checklistConsent;}
 async function startUserExperience(user){
- currentUser=user;$("userLabel").textContent=user.user_metadata?.phone||user.email?.replace("@phone.joker.invalid","")||"حسابك";$("accountIdentifier").textContent="رقم الدخول: "+(user.user_metadata?.phone||user.email?.replace("@phone.joker.invalid","")||"—");
- const complete=await loadConsents(user);
- if(!complete){populateOnboarding();showScreen("appScreen");await afterLogin();return;}
- showScreen("appScreen");await afterLogin();
+ currentUser=user;
+ const accountLabel=user.user_metadata?.phone||user.email?.replace("@phone.joker.invalid","")||"حسابك";
+ $("userLabel").textContent=accountLabel;
+ $("accountIdentifier").textContent="رقم الدخول: "+accountLabel;
+ // اعرض المنصة فور تأكيد جلسة الدخول، ولا تجعل جداول الإعدادات تحجب الشاشة.
+ showScreen("appScreen");goPage("dashboard");
+ try{const complete=await loadConsents(user);if(!complete)populateOnboarding();}
+ catch(consentError){console.warn("JOKER consent load deferred:",consentError);}
+ try{await afterLogin();}
+ catch(loadError){console.warn("JOKER post-login data load deferred:",loadError);goPage("dashboard");toast("تم تسجيل الدخول. بعض البيانات الإضافية لم تُحمّل بعد.");}
 }
 async function saveConsents(history,devices,checklist){
  if(!currentUser)return false;
