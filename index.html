@@ -182,8 +182,7 @@ async function loadCloudChecklist(){
   updateProgress();
 }
 
-  if(error)console.warn("Scan history save:",error.message);else refreshCloudHistory();
-});
+  
 document.getElementById("mainChecklist").addEventListener("change",async(event)=>{
   const box=event.target;if(!box.matches('input[type="checkbox"][data-i]')||!currentUser||!checklistSyncConsentGranted)return;
   const {error}=await db.from("security_checklists").upsert({user_id:currentUser.id,checklist_key:"baseline",item_key:"item_"+box.dataset.i,is_completed:box.checked,updated_at:new Date().toISOString()},{onConflict:"user_id,checklist_key,item_key"});
