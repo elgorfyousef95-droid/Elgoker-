@@ -433,7 +433,7 @@ async function submitAuth(){
 }
 async function loadConsents(user){
  const {data,error}=await db.from("user_consents").select("consent_key,granted").eq("user_id",user.id);
- if(error){toast("تعذر تحميل إعدادات الخصوصية.");return false;}
+ if(error){console.warn("Consent load:",error.message);toast("هنكمل دخولك، وتقدر تضبط الخصوصية لاحقًا.");return null;}
  const m=new Map((data||[]).map(x=>[x.consent_key,!!x.granted]));
  const keys=["scan_history","device_registry","checklist_sync"];
  const complete=keys.every(k=>m.has(k));
@@ -448,8 +448,10 @@ async function startUserExperience(user){
  $("accountIdentifier").textContent="رقم الدخول: "+accountLabel;
  // اعرض المنصة فور تأكيد جلسة الدخول، ولا تجعل جداول الإعدادات تحجب الشاشة.
  showScreen("appScreen");goPage("dashboard");
- try{const complete=await loadConsents(user);if(!complete)populateOnboarding();}
+ let consentState=null;
+ try{consentState=await loadConsents(user);}
  catch(consentError){console.warn("JOKER consent load deferred:",consentError);}
+ if(consentState===false){populateOnboarding();showScreen("onboardingScreen");return;}
  try{await afterLogin();}
  catch(loadError){console.warn("JOKER post-login data load deferred:",loadError);goPage("dashboard");toast("تم تسجيل الدخول. بعض البيانات الإضافية لم تُحمّل بعد.");}
 }
@@ -489,7 +491,7 @@ async function scanUrl(){
  out.innerHTML='<div class="scan-result warn">جارٍ فحص الرابط مقابل قاعدة مؤشرات التصيد...</div>';
  let rep={risk:"unavailable",provider:"غير متاح",message:"لم تتوفر نتيجة قاعدة السمعة."};
  try{const r=await db.functions.invoke("url-reputation-scan",{body:{url:u.href}});if(!r.error&&r.data)rep=r.data;}catch(e){}
- const danger=rep.risk==="high";const cls=danger?"bad":(flags.length||rep.risk==="unavailable")?"warn":"good";const title=danger?"تحذير: تطابق مع مؤشر تصيد":flags.length?"رابط يحتاج مراجعة":"لم تظهر مؤشرات واضحة في الفحص الأولي";
+ const danger=rep.risk==="high";const confirmedClear=rep.risk==="low";const cls=danger?"bad":(flags.length||!confirmedClear)?"warn":"good";const title=danger?"تم العثور على تطابق خطر":flags.length?"الرابط يحتاج مراجعة":confirmedClear?"لم تظهر مؤشرات خطر في المصدر المتاح":"لم يتوفر تأكيد كافٍ عن سمعة الرابط";
  out.innerHTML='<div class="scan-result '+cls+'"><div class="result-title">'+title+'</div><div class="muted ltr" style="margin-top:6px">'+escapeHTML(u.hostname)+'</div>'+(flags.length?'<ul>'+flags.map(x=>"<li>"+escapeHTML(x)+"</li>").join("")+"</ul>":"")+'<p>'+escapeHTML(rep.message||"")+'</p><small class="muted">المصدر: '+escapeHTML(rep.provider||"غير متاح")+' · '+(rep.risk==="high"?"خطر":rep.risk==="unknown"?"لا يوجد تطابق، وليس ضمانًا للأمان":"السمعة غير متاحة")+'</small></div>';
  if(currentUser&&scanHistoryConsent){const level=danger?"high":flags.length?"medium":"unknown";const {error}=await db.from("url_scan_history").insert({user_id:currentUser.id,submitted_url:u.href,risk_level:level,findings:[title,...flags,rep.message||""]});if(!error)await refreshHistory();}
  updateStats();
@@ -532,7 +534,8 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 window.addEventListener("focus",checkDeviceRevocation);
 const taskLabels=["استخدم كلمة مرور فريدة لكل حساب مهم","فعّلت المصادقة الثنائية أو Passkeys","راجعت الأجهزة والجلسات المسجلة","ألغيت وصول التطبيقات غير المعروفة","حدّثت الهاتف والتطبيقات","راجعت أذونات التطبيقات الحساسة","أعددت وسيلة استرداد آمنة للحسابات","فعّلت قفل الشاشة وتشفير الجهاز"];
 const list=$("mainChecklist");
-taskLabels.forEach((label,i)=>{const row=document.createElement("label");row.className="check-row";const input=document.createElement("input");input.type="checkbox";input.dataset.task=String(i);input.checked=localStorage.getItem("joker-task-"+i)==="1";input.onchange=()=>{localStorage.setItem("joker-task-"+i,input.checked?"1":"0");updateProgress();saveTask(input);};row.append(input,document.createTextNode(label));list.append(row);});
+function localTaskKey(index){return "joker-task-"+(currentUser?.id||"guest")+"-"+index;}
+taskLabels.forEach((label,i)=>{const row=document.createElement("label");row.className="check-row";const input=document.createElement("input");input.type="checkbox";input.dataset.task=String(i);input.onchange=()=>{localStorage.setItem(localTaskKey(i),input.checked?"1":"0");updateProgress();saveTask(input);};row.append(input,document.createTextNode(label));list.append(row);});
 function updateProgress(){const inputs=[...list.querySelectorAll("input")],n=inputs.filter(x=>x.checked).length,p=Math.round(n/inputs.length*100);$("progressBar").style.width=p+"%";$("progressText").textContent=n+" من "+inputs.length+" مكتمل";$("statChecklist").textContent=p+"%";}
 async function saveTask(input){
  if(!currentUser||!checklistConsent)return;
@@ -540,11 +543,14 @@ async function saveTask(input){
  if(error)console.warn("Checklist sync",error);
 }
 async function loadChecklist(){
- if(!currentUser||!checklistConsent){updateProgress();return;}
+ if(!currentUser){updateProgress();return;}
+ const inputs=[...list.querySelectorAll("input[data-task]")];
+ inputs.forEach(input=>{input.checked=localStorage.getItem(localTaskKey(input.dataset.task))==="1";});
+ if(!checklistConsent){updateProgress();return;}
  const {data,error}=await db.from("security_checklists").select("item_key,is_completed").eq("user_id",currentUser.id).eq("checklist_key","baseline");
- if(error)return;
- document.querySelectorAll("#mainChecklist input").forEach(x=>{x.checked=false;localStorage.removeItem("joker-task-"+x.dataset.task);});
- (data||[]).forEach(row=>{const i=Number(row.item_key.replace("item_",""));const input=list.querySelector('input[data-task="'+i+'"]');if(input){input.checked=row.is_completed;localStorage.setItem("joker-task-"+i,row.is_completed?"1":"0");}});
+ if(error){console.warn("Checklist load:",error.message);updateProgress();return;}
+ inputs.forEach(input=>{input.checked=false;localStorage.removeItem(localTaskKey(input.dataset.task));});
+ (data||[]).forEach(row=>{const i=Number(row.item_key.replace("item_",""));const input=list.querySelector('input[data-task="'+i+'"]');if(input){input.checked=row.is_completed;localStorage.setItem(localTaskKey(i),row.is_completed?"1":"0");}});
  updateProgress();
 }
 function renderDeviceInfo(){
