@@ -78,7 +78,7 @@ function showAuthMessage(message,isError=false){authMessage.textContent=message;
 function normalizeEgyptianPhone(value){let p=String(value||"").replace(/[\s().-]/g,"");if(/^01[0125]\d{8}$/.test(p))return "+2"+p;if(/^201[0125]\d{8}$/.test(p))return "+"+p;if(/^\+201[0125]\d{8}$/.test(p))return p;return null;}
 function renderAuth(user){currentUser=user;document.getElementById("authFields").classList.toggle("hidden",!!user);document.getElementById("authUser").classList.toggle("hidden",!user);document.getElementById("authHeading").textContent=user?"حسابك متصل":"حسابك في JOKER SECURITY";document.getElementById("authHint").textContent=user?"ملفك الأمني متصل بقاعدة البيانات المستقلة.":"إنشاء الحساب والدخول برقم الهاتف وكلمة المرور فقط. لا بريد إلكتروني ولا OTP.";if(user)document.getElementById("authUserText").textContent="رقم الحساب: "+(user.phone||"غير متاح");}
 async function ensureProfile(user){const {error}=await db.from("profiles").upsert({id:user.id,phone:user.phone,display_name:user.phone||"مستخدم"},{onConflict:"id"});if(error)console.warn("Profile sync:",error.message);}
-function internalLoginEmail(phone){return phone.replace(/^\\+/,"")+"@phone.joker.invalid";}
+function internalLoginEmail(phone){return phone.replace(/^\+/,"")+"@phone.joker.invalid";}
 async function openFirstLoginConsent(user){
   if(!user)return;
   const {data,error}=await db.from("user_consents").select("consent_key,granted").eq("user_id",user.id);
