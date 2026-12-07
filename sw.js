@@ -1,5 +1,5 @@
 const BASE=new URL("./",self.location.href);
-const CACHE="joker-security-shell-v5";
+const CACHE="joker-security-shell-v6";
 const CORE=["./","./index.html","./manifest.webmanifest","./joker.svg"].map(path=>new URL(path,BASE).href);
 const INDEX=new URL("./index.html",BASE).href;
 self.addEventListener("install",event=>{
