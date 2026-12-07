@@ -234,4 +234,25 @@ document.getElementById("homeScanBtn").onclick=()=>{
 document.getElementById("homeUrlInput").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("homeScanBtn").click();});
 document.getElementById("homeUrlInput").addEventListener("paste",()=>setTimeout(()=>{if(document.getElementById("homeUrlInput").value.trim())document.getElementById("homeScanBtn").click();},100));
 </script>
+<script>
+document.getElementById("saveConsentBtn").onclick=async()=>{
+ if(!currentUser){showAuthMessage("سجّل الدخول أولًا.",true);return;}
+ const choices=[
+  {consent_key:"scan_history",granted:document.getElementById("consentHistory").checked},
+  {consent_key:"device_registry",granted:document.getElementById("consentDevices").checked},
+  {consent_key:"checklist_sync",granted:document.getElementById("consentChecklist").checked}
+ ];
+ const rows=choices.map(x=>({user_id:currentUser.id,...x,updated_at:new Date().toISOString()}));
+ const {error}=await db.from("user_consents").upsert(rows,{onConflict:"user_id,consent_key"});
+ if(error){showAuthMessage("تعذر حفظ اختيارات الأذونات. حاول مرة أخرى.",true);return;}
+ scanHistoryConsentGranted=choices[0].granted;
+ securityConsentGranted=choices[1].granted;
+ checklistSyncConsentGranted=choices[2].granted;
+ document.getElementById("consentOverlay").classList.add("hidden");
+ if(securityConsentGranted)await registerCurrentDevice();
+ if(scanHistoryConsentGranted)await refreshCloudHistory();
+ if(checklistSyncConsentGranted)await loadCloudChecklist();
+ showAuthMessage("تم حفظ اختيارات الخصوصية الخاصة بك.");
+};
+</script>
 </body></html>
