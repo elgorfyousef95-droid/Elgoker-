@@ -58,16 +58,21 @@
 <div class="eyebrow">WELCOME TO JOKER SECURITY</div><h2>أهلًا بيك في مركز الحماية</h2><p>قبل ما نبدأ، اختار البيانات اللي تسمح للمنصة بحفظها. كل اختيار مستقل وتقدر تغيّره لاحقًا.</p>
 <label class="check" style="padding:13px 0"><input type="checkbox" id="consentHistory"> <span><b>حفظ سجل فحص الروابط</b><br><small class="muted">حفظ الروابط التي تفحصها ونتائجها داخل حسابك لمراجعتها لاحقًا.</small></span></label>
 <label class="check" style="padding:13px 0"><input type="checkbox" id="consentDevices"> <span><b>تسجيل أجهزة دخول JOKER SECURITY</b><br><small class="muted">حفظ نوع المتصفح والجهاز وآخر نشاط لإدارة جلسات دخولك إلى هذه المنصة فقط.</small></span></label>
+<label class="check" style="padding:13px 0"><input type="checkbox" id="consentChecklist"> <span><b>مزامنة قائمة الأمان</b><br><small class="muted">حفظ تقدمك في قائمة الحماية بين أجهزتك.</small></span></label>
 <div class="notice">هذه الموافقات لا تمنحنا دخولًا إلى حسابات Google أو Facebook أو Telegram أو WhatsApp. ربط كل خدمة يحتاج موافقة رسمية منفصلة منها.</div>
 <button class="primary" id="saveConsentBtn" style="width:100%">حفظ اختياراتي والمتابعة</button>
-</div></div>\n<nav class="bottom"><div class="nav"><button class="active" data-go="home"><span>⌂</span>الرئيسية</button><button data-go="scan"><span>⌕</span>فحص رابط</button><button data-go="device"><span>▣</span>الهاتف</button><button data-go="accounts"><span>◎</span>الحسابات</button><button data-go="emergency"><span>⚑</span>الطوارئ</button></div></nav>
+</div></div>
+<nav class="bottom"><div class="nav"><button class="active" data-go="home"><span>⌂</span>الرئيسية</button><button data-go="scan"><span>⌕</span>فحص رابط</button><button data-go="device"><span>▣</span>الهاتف</button><button data-go="accounts"><span>◎</span>الحسابات</button><button data-go="emergency"><span>⚑</span>الطوارئ</button></div></nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://mguvpsbobomeguxddjfe.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_9OUHuojRHnP9W3sPv6frYg_p3DgrJup";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-let currentUser=null;\nlet securityConsentGranted=false;
+let currentUser=null;
+let securityConsentGranted=false;
+let scanHistoryConsentGranted=false;
+let checklistSyncConsentGranted=false;
 const authMessage=document.getElementById("authMessage");
 function showAuthMessage(message,isError=false){authMessage.textContent=message;authMessage.classList.remove("hidden","good","bad");authMessage.classList.add("result",isError?"bad":"good");}
 function normalizeEgyptianPhone(value){let p=String(value||"").replace(/[\s().-]/g,"");if(/^01[0125]\d{8}$/.test(p))return "+2"+p;if(/^201[0125]\d{8}$/.test(p))return "+"+p;if(/^\+201[0125]\d{8}$/.test(p))return p;return null;}
@@ -79,9 +84,11 @@ async function openFirstLoginConsent(user){
   const {data,error}=await db.from("user_consents").select("consent_key,granted").eq("user_id",user.id);
   if(error){showAuthMessage("تعذر تحميل إعدادات الأذونات. لن نسجل بيانات الجهاز قبل موافقتك.",true);return;}
   const saved=new Map((data||[]).map(x=>[x.consent_key,x.granted]));
-  const historyDone=saved.has("scan_history"),devicesDone=saved.has("device_registry");
-  if(historyDone&&devicesDone){
+  const historyDone=saved.has("scan_history"),devicesDone=saved.has("device_registry"),checklistDone=saved.has("checklist_sync");
+  if(historyDone&&devicesDone&&checklistDone){
+    scanHistoryConsentGranted=!!saved.get("scan_history");
     securityConsentGranted=!!saved.get("device_registry");
+    checklistSyncConsentGranted=!!saved.get("checklist_sync");
     if(securityConsentGranted)registerCurrentDevice();
     return;
   }
@@ -148,7 +155,7 @@ document.getElementById("scanBtn").onclick=async()=>{
  const riskClass=dangerous?"bad":flags.length?"warn":"good";
  const headline=dangerous?"تحذير: الرابط مدرج ضمن مؤشرات التصيد":flags.length?"تم العثور على مؤشرات تحتاج مراجعة":"لم تظهر مؤشرات تركيبية واضحة";
  out.innerHTML='<div class="result '+riskClass+'"><b>'+headline+'</b><br><span class="muted" dir="ltr">'+escapeCloudText(u.hostname)+'</span>'+(flags.length?'<ul>'+flags.map(f=>'<li>'+f+'</li>').join("")+'</ul>':'')+'<p>'+escapeCloudText(reputation.message||"")+'</p><small class="muted">مصدر السمعة: '+escapeCloudText(reputation.provider||"غير متاح")+' · نتيجة السمعة: '+(reputation.risk==="high"?"خطر":reputation.risk==="unknown"?"لا يوجد تطابق (ليس ضمان أمان)":"غير متاحة")+'</small></div>';
- if(currentUser&&securityConsentGranted){const level=dangerous?"high":flags.length?"medium":"unknown";const {error}=await db.from("url_scan_history").insert({user_id:currentUser.id,submitted_url:u.href,risk_level:level,findings:[headline,...flags,reputation.message||""]});if(!error)refreshCloudHistory();}
+ if(currentUser&&scanHistoryConsentGranted){const level=dangerous?"high":flags.length?"medium":"unknown";const {error}=await db.from("url_scan_history").insert({user_id:currentUser.id,submitted_url:u.href,risk_level:level,findings:[headline,...flags,reputation.message||""]});if(!error)refreshCloudHistory();}
 };
 const checks=["استخدم كلمة مرور فريدة لكل حساب مهم","فعّلت المصادقة الثنائية أو Passkeys","راجعت الأجهزة والجلسات المسجلة","أوقفت التطبيقات المرتبطة غير المعروفة","حدّثت الهاتف والتطبيقات","راجعت أذونات التطبيقات الحساسة","أعددت وسيلة استرداد آمنة للحسابات","فعّلت قفل الشاشة وتشفير الجهاز"];
 const list=document.getElementById("mainChecklist");checks.forEach((t,i)=>{const l=document.createElement("label");l.className="check";const c=document.createElement("input");c.type="checkbox";c.dataset.i=i;c.checked=localStorage.getItem("joker-check-"+i)==="1";c.onchange=()=>{localStorage.setItem("joker-check-"+i,c.checked?"1":"0");updateProgress()};l.append(c,document.createTextNode(t));list.append(l)});function updateProgress(){const n=[...list.querySelectorAll("input")].filter(x=>x.checked).length;document.getElementById("progress").style.width=(n/checks.length*100)+"%";document.getElementById("progressText").textContent=n+" من "+checks.length+" مكتمل"}updateProgress();
@@ -158,7 +165,7 @@ if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serv
 <script>
 async function refreshCloudHistory(){
   const box=document.getElementById("scanHistory");
-  if(!currentUser){box.classList.add("hidden");return;}
+  if(!currentUser||!scanHistoryConsentGranted){box.classList.add("hidden");return;}
   const {data,error}=await db.from("url_scan_history").select("submitted_url,risk_level,scanned_at").eq("user_id",currentUser.id).order("scanned_at",{ascending:false}).limit(5);
   if(error){box.textContent="تعذر تحميل سجل الفحص المحفوظ.";box.classList.remove("hidden");return;}
   box.innerHTML="<b>آخر عمليات الفحص المحفوظة</b>"+(data.length?data.map(x=>"<div style='padding:7px 0;border-top:1px solid var(--line)'><span dir='ltr'>"+escapeCloudText(x.submitted_url)+"</span><br><small>"+new Date(x.scanned_at).toLocaleString("ar-EG")+" · "+x.risk_level+"</small></div>").join(""):"<p>لا يوجد سجل محفوظ بعد.</p>");
@@ -167,7 +174,7 @@ async function refreshCloudHistory(){
 function escapeCloudText(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 db.auth.onAuthStateChange((_event,session)=>{if(session?.user)setTimeout(()=>{refreshCloudHistory();loadCloudChecklist();},0);else document.getElementById("scanHistory").classList.add("hidden");});
 async function loadCloudChecklist(){
-  if(!currentUser)return;
+  if(!currentUser||!checklistSyncConsentGranted)return;
   const {data,error}=await db.from("security_checklists").select("item_key,is_completed").eq("user_id",currentUser.id).eq("checklist_key","baseline");
   if(error){console.warn("Checklist sync:",error.message);return;}
   document.querySelectorAll("#mainChecklist input[data-i]").forEach(box=>{box.checked=false;localStorage.removeItem("joker-check-"+box.dataset.i);});
@@ -178,7 +185,7 @@ async function loadCloudChecklist(){
   if(error)console.warn("Scan history save:",error.message);else refreshCloudHistory();
 });
 document.getElementById("mainChecklist").addEventListener("change",async(event)=>{
-  const box=event.target;if(!box.matches('input[type="checkbox"][data-i]')||!currentUser)return;
+  const box=event.target;if(!box.matches('input[type="checkbox"][data-i]')||!currentUser||!checklistSyncConsentGranted)return;
   const {error}=await db.from("security_checklists").upsert({user_id:currentUser.id,checklist_key:"baseline",item_key:"item_"+box.dataset.i,is_completed:box.checked,updated_at:new Date().toISOString()},{onConflict:"user_id,checklist_key,item_key"});
   if(error)console.warn("Checklist save:",error.message);
 });
