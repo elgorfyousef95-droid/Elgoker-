@@ -152,6 +152,24 @@ body{background:#07060b}#splash{background:#050409}
 .feature-card:hover{border-color:#bd73ff;transform:translateY(-3px);box-shadow:0 18px 48px #8b36bd22}.feature-icon{background:linear-gradient(145deg,#a847db35,#c7f36a18);border:1px solid #bd73ff55;color:#e5c9ff}.account-card{border-color:#493653}.mobile-nav{background:#0a0811f5;border-top-color:#50345d;box-shadow:0 -12px 40px #0008}.mobile-nav button.active{background:linear-gradient(120deg,#a847db26,#c7f36a12);color:#d9ff94}.toast{background:#1b1224;border-color:#bd73ff88}#authExistingLogin{display:none}
 @media(max-width:760px){.page{padding:8px;border-radius:21px}.auth-screen:before{background-position:center 8%;background-size:min(74vw,350px);opacity:.075}.splash-bg:before{background-size:min(92vw,480px) auto;background-position:center 42%}.welcome-banner:before{background-position:90% 15%;background-size:220px auto}.feature-card{min-height:155px}}
 @media(prefers-reduced-motion:reduce){.splash-bg:before,.splash-content,.auth-wrap{animation:none!important}}
+
+/* AUTH EXPERIENCE REDESIGN — JOKER */
+.auth-screen{padding:clamp(18px,4vw,54px);background:radial-gradient(ellipse at 78% 18%,#8c36bd35,transparent 34%),radial-gradient(ellipse at 12% 88%,#a6d74c17,transparent 30%),linear-gradient(115deg,#050409f7,#100817f0 58%,#070b0af7),url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=2200&q=90') center/cover;isolation:isolate}
+.auth-screen:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#c58aff0a 1px,transparent 1px),linear-gradient(90deg,#c58aff0a 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse at 48% 48%,#000,transparent 80%)}
+.auth-wrap.auth-layout{width:min(1080px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(390px,470px);direction:ltr;align-items:stretch;gap:clamp(20px,4vw,62px);animation:cinemaIn .75s ease both}
+.auth-showcase{direction:rtl;min-height:610px;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,4vw,48px) 0;position:relative;overflow:hidden}
+.showcase-top{display:flex;align-items:center;gap:14px;color:#fff;font-size:15px;letter-spacing:3px;font-weight:900}.showcase-top b{color:#d4ff8b}.showcase-mark{width:56px;height:56px;border:1px solid #bd73ff99;border-radius:18px;background:linear-gradient(145deg,#341342,#0b0a10);box-shadow:0 0 35px #a23dff55;overflow:hidden}.showcase-mark img{width:100%;height:100%;object-fit:contain;padding:3px}
+.showcase-copy{max-width:570px;position:relative}.showcase-kicker{display:flex;align-items:center;gap:10px;color:#d8b5f4;font-size:10px;letter-spacing:3px;font-weight:800}.showcase-kicker i,.secure-indicator i{width:7px;height:7px;border-radius:50%;background:#c7f36a;box-shadow:0 0 14px #c7f36a;display:inline-block}.showcase-copy h1{font-size:clamp(42px,6.2vw,76px);line-height:1.24;letter-spacing:-2px;margin:24px 0;color:#fff;font-weight:950}.showcase-copy h1 em{font-style:normal;color:#c7f36a;text-shadow:0 0 34px #a2e64a40}.showcase-copy p{max-width:440px;color:#c2b6ce;font-size:14px;line-height:2.1;margin:0}
+.showcase-foot{display:flex;align-items:center;gap:17px;color:#fff}.showcase-foot b,.showcase-foot small{display:block}.showcase-foot b{font-size:10px;letter-spacing:2px;color:#d8c4eb}.showcase-foot small{margin-top:7px;color:#988ca5;font-size:11px}.showcase-orbit{width:48px;height:48px;border-radius:50%;border:1px solid #b976ed88;box-shadow:inset 0 0 0 8px #b976ed12,0 0 35px #9e3fe733;position:relative}.showcase-orbit:before{content:'';position:absolute;width:7px;height:7px;border-radius:50%;background:#c7f36a;top:5px;right:6px;box-shadow:0 0 13px #c7f36a}
+.auth-card{direction:rtl;width:100%;align-self:center;padding:clamp(23px,3.5vw,36px);border:1px solid #b777ff66;border-radius:30px;background:linear-gradient(145deg,#17101ff5,#09080ef5);box-shadow:0 35px 120px #000d,0 0 60px #9d45d21b;backdrop-filter:blur(25px)}
+.auth-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}.auth-overline{font-size:9px;letter-spacing:2.3px;color:#cda1ef;font-weight:900}.secure-indicator{display:flex;align-items:center;gap:8px;font-size:10px;color:#c7f36a}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;background:#08070d;border:1px solid #372640;border-radius:15px;margin-bottom:27px}.auth-tabs button{border:1px solid transparent;border-radius:11px;padding:12px 8px;background:transparent;color:#a99bb5;font-size:12px;font-weight:850;transition:.2s}.auth-tabs button.active{background:linear-gradient(110deg,#a944dc,#7130ad 70%,#51247e);border-color:#d7a0ff44;color:#fff;box-shadow:0 8px 24px #8b35c744}.auth-card h2{font-size:25px;line-height:1.5;margin:0;color:#fff;font-weight:900}.auth-description{font-size:12px;color:#b8aabe;line-height:1.9;margin:5px 0 24px;min-height:24px}
+.auth-field-group{margin-top:18px}.field-label{font-size:12px;font-weight:800;color:#e4d9ec;margin:0 0 9px;display:block}.phone-field,.password-field{position:relative;display:flex;align-items:center}.phone-prefix{height:51px;min-width:58px;display:grid;place-items:center;direction:ltr;border:1px solid #594263;border-left:0;border-radius:0 14px 14px 0;background:#17101f;color:#c7f36a;font-size:13px;font-weight:900}.phone-field .field{border-radius:14px 0 0 14px;flex:1}.auth-card .field{background:#08070d;border:1px solid #594263;border-radius:14px;min-height:51px;padding:13px 15px;font-size:14px;color:#fff;direction:ltr;text-align:left;transition:border-color .2s,box-shadow .2s}.auth-card .field::placeholder{color:#776b81}.auth-card .field:focus{border-color:#d08aff;box-shadow:0 0 0 3px #bd73ff25,0 0 22px #a63cff22}.password-field .field{width:100%;padding-right:52px}.visibility-btn{position:absolute;right:8px;width:36px;height:36px;border:0;border-radius:10px;background:#ffffff08;color:#bba8c9;display:grid;place-items:center}.visibility-btn:active{background:#bd73ff25}.visibility-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.field-hint{display:block;margin-top:7px;color:#887b93;font-size:10px;line-height:1.7}
+.auth-submit{min-height:54px;margin-top:25px;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:13px;font-size:14px;font-weight:900;transition:transform .2s,box-shadow .2s}.auth-submit:not(:disabled):active{transform:scale(.985)}.submit-arrow{font-size:19px;color:#d9ff9d}.auth-submit:disabled{opacity:.72;cursor:wait}.auth-submit.is-loading .submit-label:before{content:'';display:inline-block;width:13px;height:13px;border:2px solid #ffffff55;border-top-color:#fff;border-radius:50%;margin-left:9px;vertical-align:-2px;animation:authSpin .7s linear infinite}@keyframes authSpin{to{transform:rotate(360deg)}}
+.auth-card .message{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:11px;line-height:1.8}.auth-card .message.error{border:1px solid #ff667b66;background:#ff526f12;color:#ff9aa9}.auth-card .message.success{border:1px solid #b9f36e55;background:#b9f36e10;color:#d6ff9d}#authExistingLogin{display:none;margin-top:10px;width:100%}.auth-security-note{display:flex;align-items:flex-start;gap:10px;padding:14px 12px;margin-top:22px;border:1px solid #b9f36e24;border-radius:13px;background:#b9f36e08}.security-shield{flex:0 0 21px;width:21px;height:21px;border-radius:7px;background:#b9f36e20;color:#c7f36a;display:grid;place-items:center;font-size:12px;font-weight:900}.auth-security-note p{margin:0;color:#a99db1;font-size:10px;line-height:1.9}.auth-card-foot{border-top:1px solid #ffffff10;margin-top:20px;padding-top:14px;display:flex;justify-content:space-between;gap:8px;color:#776a82;font-size:8px;letter-spacing:1.3px}.auth-brand,.auth-note{display:none}
+@media(max-width:820px){.auth-wrap.auth-layout{grid-template-columns:1fr;max-width:470px;gap:10px}.auth-showcase{min-height:0;padding:0 4px 12px}.showcase-top{font-size:12px}.showcase-mark{width:43px;height:43px;border-radius:14px}.showcase-copy{display:none}.showcase-foot{display:none}.auth-card{padding:24px;border-radius:25px}.auth-card-head{margin-bottom:19px}.auth-tabs{margin-bottom:22px}}
+@media(max-width:420px){.auth-screen{padding:15px 12px}.auth-card{padding:20px 17px}.auth-card h2{font-size:22px}.auth-card-foot{font-size:7px;letter-spacing:.8px}.auth-overline{letter-spacing:1.5px}}
+
 </style>
 </head>
 <body>
@@ -161,23 +179,42 @@ body{background:#07060b}#splash{background:#050409}
 </div>
 
 <section id="authScreen" class="screen auth-screen">
- <div class="auth-wrap">
-  <div class="auth-brand"><div class="brand-symbol"><img src="joker.svg" alt="JOKER"></div><h1>JOKER SECURITY</h1><p>مساحتك الخاصة للحماية الرقمية</p></div>
+ <div class="auth-wrap auth-layout">
+  <aside class="auth-showcase">
+   <div class="showcase-top"><div class="showcase-mark"><img src="joker.svg" alt="JOKER SECURITY"></div><span>JOKER <b>SECURITY</b></span></div>
+   <div class="showcase-copy"><div class="showcase-kicker"><i></i> DIGITAL DEFENSE PLATFORM</div><h1>حمايتك الرقمية<br><em>تبدأ من هنا.</em></h1><p>مكان واحد لمتابعة أمانك الرقمي، وفحص الروابط، وإدارة أجهزة دخولك إلى JOKER.</p></div>
+   <div class="showcase-foot"><span class="showcase-orbit"></span><div><b>YOUR SECURITY. YOUR CONTROL.</b><small>خصوصيتك في إيدك — بدون بريد أو رسائل تحقق.</small></div></div>
+  </aside>
   <div class="auth-card">
-   <div class="auth-tabs"><button id="loginTab" class="active" type="button">تسجيل الدخول</button><button id="signupTab" type="button">إنشاء حساب</button></div>
-   <div class="eyebrow" id="authEyebrow">WELCOME BACK</div>
-   <h2 id="authTitle" style="font-size:21px;margin:9px 0 4px">مرحبًا بعودتك</h2>
-   <p id="authDescription" class="muted" style="font-size:12px;line-height:1.8;margin:0 0 15px">ادخل إلى مركز الحماية الخاص بك.</p>
-   <label class="field-label" for="authPhone">رقم الهاتف</label>
-   <input id="authPhone" class="field" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX">
-   <label class="field-label" for="authPassword">كلمة المرور</label>
-   <input id="authPassword" class="field" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور">
-   <div id="authConfirmWrap" class="hidden"><label class="field-label" for="authConfirm">تأكيد كلمة المرور</label><input id="authConfirm" class="field" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور"></div>
-   <button id="authSubmit" class="primary block" type="button">تسجيل الدخول</button>
-   <div id="authMessage" class="message hidden" role="status" aria-live="polite"></div><button id="authExistingLogin" class="secondary block" type="button">الانتقال لتسجيل الدخول</button>
-   <p class="auth-note">لا نطلب بريدًا إلكترونيًا أو رمز SMS. لا تشارك كلمة مرورك مع أي شخص.</p>
+   <div class="auth-card-head"><span class="auth-overline" id="authEyebrow">SECURE ACCESS / 01</span><span class="secure-indicator"><i></i> اتصال آمن</span></div>
+   <div class="auth-tabs" role="tablist" aria-label="اختيار طريقة الدخول">
+    <button id="loginTab" class="active" type="button" role="tab" aria-selected="true">تسجيل الدخول</button>
+    <button id="signupTab" type="button" role="tab" aria-selected="false">حساب جديد</button>
+   </div>
+   <h2 id="authTitle">مرحبًا بعودتك</h2>
+   <p id="authDescription" class="auth-description">سجّل دخولك للوصول إلى مركز الحماية الخاص بك.</p>
+   <form id="authForm" novalidate>
+    <div class="auth-field-group">
+     <label class="field-label" for="authPhone">رقم الهاتف المصري</label>
+     <div class="phone-field"><span class="phone-prefix" aria-hidden="true">+20</span><input id="authPhone" class="field" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="10XXXXXXXX" aria-describedby="phoneHint"></div>
+     <small id="phoneHint" class="field-hint">اكتب رقمك بالشكل المحلي 01XXXXXXXXX أو بمفتاح الدولة.</small>
+    </div>
+    <div class="auth-field-group">
+     <label class="field-label" for="authPassword">كلمة المرور</label>
+     <div class="password-field"><input id="authPassword" class="field" type="password" autocomplete="current-password" maxlength="72" placeholder="اكتب كلمة المرور" aria-describedby="passwordHint"><button id="togglePassword" class="visibility-btn" type="button" aria-label="إظهار كلمة المرور" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+     <small id="passwordHint" class="field-hint">8 أحرف على الأقل.</small>
+    </div>
+    <div id="authConfirmWrap" class="auth-field-group hidden">
+     <label class="field-label" for="authConfirm">تأكيد كلمة المرور</label>
+     <div class="password-field"><input id="authConfirm" class="field" type="password" autocomplete="new-password" maxlength="72" placeholder="اكتب كلمة المرور مرة أخرى"><button id="toggleConfirm" class="visibility-btn" type="button" aria-label="إظهار تأكيد كلمة المرور" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    </div>
+    <button id="authSubmit" class="primary block auth-submit" type="submit"><span class="submit-label">تسجيل الدخول</span><span class="submit-arrow" aria-hidden="true">←</span></button>
+   </form>
+   <div id="authMessage" class="message hidden" role="status" aria-live="polite"></div>
+   <button id="authExistingLogin" class="secondary block" type="button">الانتقال لتسجيل الدخول</button>
+   <div class="auth-security-note"><span class="security-shield">✓</span><p>لا نطلب بريدًا إلكترونيًا أو رمز SMS. كلمة مرورك لا تظهر لأي شخص ولا تشاركها مع أحد.</p></div>
+   <div class="auth-card-foot"><span>JOKER SECURITY</span><span>PRIVATE ACCESS · ENCRYPTED SESSION</span></div>
   </div>
-  <p class="auth-note">JOKER SECURITY · YOUR PRIVACY, YOUR CONTROL</p>
  </div>
 </section>
 
@@ -320,30 +357,46 @@ let toastTimer=null;
 const $=id=>document.getElementById(id);
 function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3200);}
 function showAuthMessage(message,error=false){$("authMessage").textContent=message;$("authMessage").className="message "+(error?"error":"success");}
-function normalizePhone(value){let p=String(value||"").replace(/[\s().-]/g,"");if(/^01[0125]\d{8}$/.test(p))return "+2"+p;if(/^201[0125]\d{8}$/.test(p))return "+"+p;if(/^\+201[0125]\d{8}$/.test(p))return p;return null;}
+function normalizePhone(value){let p=String(value||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[\s().-]/g,"");if(p.startsWith("0020"))p="+"+p.slice(2);if(/^01[0125]\d{8}$/.test(p))return "+2"+p;if(/^201[0125]\d{8}$/.test(p))return "+"+p;if(/^\+201[0125]\d{8}$/.test(p))return p;return null;}
 function internalEmail(phone){return phone.replace(/^\+/,"")+"@phone.joker.invalid";}
+function setAuthBusy(busy){const btn=$("authSubmit");btn.disabled=busy;btn.classList.toggle("is-loading",busy);btn.querySelector(".submit-label").textContent=busy?"جارٍ التحقق من بياناتك...":(authMode==="signup"?"إنشاء الحساب":"تسجيل الدخول");btn.querySelector(".submit-arrow").textContent=busy?"":"←";}
+function toggleSecret(inputId,buttonId){const field=$(inputId),button=$(buttonId),show=field.type==="password";field.type=show?"text":"password";button.setAttribute("aria-pressed",String(show));button.setAttribute("aria-label",show?"إخفاء كلمة المرور":"إظهار كلمة المرور");}
 function showScreen(id){["authScreen","onboardingScreen","appScreen"].forEach(x=>$(x).classList.toggle("active",x===id));$("mobileNav").classList.toggle("hidden",id!=="appScreen");}
-function setAuthMode(mode){authMode=mode;const signup=mode==="signup";$("loginTab").classList.toggle("active",!signup);$("signupTab").classList.toggle("active",signup);$("authEyebrow").textContent=signup?"CREATE YOUR SECURITY ID":"WELCOME BACK";$("authTitle").textContent=signup?"أنشئ حساب الحماية":"مرحبًا بعودتك";$("authDescription").textContent=signup?"أنشئ حسابك برقم الهاتف وكلمة المرور فقط.":"ادخل إلى مركز الحماية الخاص بك."; $("authConfirmWrap").classList.toggle("hidden",!signup);$("authPassword").autocomplete=signup?"new-password":"current-password";$("authSubmit").textContent=signup?"إنشاء الحساب":"تسجيل الدخول";$("authMessage").classList.add("hidden");}
+function setAuthMode(mode){authMode=mode;const signup=mode==="signup";$("loginTab").classList.toggle("active",!signup);$("signupTab").classList.toggle("active",signup);$("loginTab").setAttribute("aria-selected",String(!signup));$("signupTab").setAttribute("aria-selected",String(signup));$("authEyebrow").textContent=signup?"CREATE YOUR SECURITY ID / 02":"SECURE ACCESS / 01";$("authTitle").textContent=signup?"أنشئ حساب الحماية":"مرحبًا بعودتك";$("authDescription").textContent=signup?"ابدأ حسابك برقم الهاتف وكلمة مرور قوية. لا تحتاج إلى بريد إلكتروني أو رسالة تحقق.":"سجّل دخولك للوصول إلى مركز الحماية الخاص بك."; $("authConfirmWrap").classList.toggle("hidden",!signup);$("authPassword").autocomplete=signup?"new-password":"current-password";$("authSubmit").querySelector(".submit-label").textContent=signup?"إنشاء الحساب":"تسجيل الدخول";$("authMessage").classList.add("hidden");$("authExistingLogin").style.display="none";$("authConfirm").value="";$("authConfirm").setCustomValidity("");}
 $("loginTab").onclick=()=>setAuthMode("login");$("signupTab").onclick=()=>setAuthMode("signup");$("authExistingLogin").onclick=()=>{setAuthMode("login");$("authPhone").focus();};
+$("togglePassword").onclick=()=>toggleSecret("authPassword","togglePassword");$("toggleConfirm").onclick=()=>toggleSecret("authConfirm","toggleConfirm");
+$("authForm").addEventListener("submit",event=>{event.preventDefault();submitAuth();});
+["authPhone","authPassword","authConfirm"].forEach(id=>$(id).addEventListener("input",()=>{$("authMessage").classList.add("hidden");if(id==="authConfirm")$("authConfirm").setCustomValidity("");}));
 async function ensureProfile(user){const {error}=await db.from("profiles").upsert({id:user.id,phone:user.user_metadata?.phone||user.phone||null,display_name:user.user_metadata?.phone||user.phone||"مستخدم"},{onConflict:"id"});if(error)console.warn("Profile sync:",error.message);}
 async function submitAuth(){
+ if($("authSubmit").disabled)return;
  const phone=normalizePhone($("authPhone").value),password=$("authPassword").value;
- if(!phone){showAuthMessage("اكتب رقم هاتف مصري صحيح.",true);return;}
- if(password.length<8){showAuthMessage("كلمة المرور يجب أن تكون 8 أحرف على الأقل.",true);return;}
- if(authMode==="signup"&&password!==$("authConfirm").value){showAuthMessage("كلمتا المرور غير متطابقتين.",true);return;}
- const btn=$("authSubmit");btn.disabled=true;btn.textContent="جارٍ التحقق...";
+ if(!phone){showAuthMessage("رقم الهاتف غير صحيح. اكتب رقم موبايل مصري يبدأ بـ 010 أو 011 أو 012 أو 015.",true);$("authPhone").focus();return;}
+ if(password.length<8||password.length>72){showAuthMessage("كلمة المرور لازم تكون من 8 إلى 72 حرفًا.",true);$("authPassword").focus();return;}
+ if(authMode==="signup"&&password!==$("authConfirm").value){showAuthMessage("تأكيد كلمة المرور غير مطابق. اكتب نفس كلمة المرور في الخانتين.",true);$("authConfirm").focus();return;}
+ setAuthBusy(true);
  try{
   if(authMode==="signup"){
    const {data,error}=await db.functions.invoke("phone-password-auth",{body:{phone,password}});
-   if(error||!data?.success){const already=error?.context?.status===409||data?.error==="account_exists";if(already){setAuthMode("login");$("authPhone").value=phone;showAuthMessage("الرقم مسجل بالفعل. سجّل الدخول بدل إنشاء حساب جديد.",true);$("authExistingLogin").style.display="block";return;}showAuthMessage(data?.message||"تعذر إنشاء الحساب. حاول مرة أخرى.",true);return;}
+   if(error||!data?.success){
+    const status=error?.context?.status,already=status===409||data?.error==="account_exists";
+    if(already){setAuthMode("login");$("authPhone").value=phone;showAuthMessage("الحساب ده موجود بالفعل. تم تحويلك لتسجيل الدخول؛ اكتب كلمة المرور الخاصة بالحساب.",true);$("authExistingLogin").style.display="block";return;}
+    showAuthMessage(data?.message||"لم نتمكن من إنشاء الحساب الآن. تحقق من الاتصال وحاول مرة أخرى.",true);console.warn("JOKER signup failure:",status||"signup_error",data?.error||error?.message||"unknown");return;
+   }
   }
   const {data,error}=await db.auth.signInWithPassword({email:internalEmail(phone),password});
-  if(error){const raw=String(error.message||"");const low=raw.toLowerCase();let friendly="تعذر تسجيل الدخول. حاول مرة أخرى.";if(low.includes("invalid login credentials")||low.includes("invalid_credentials"))friendly="رقم الهاتف أو كلمة المرور غير صحيحة. تأكد من بيانات الحساب الذي أنشأته.";else if(low.includes("email not confirmed"))friendly="الحساب يحتاج تأكيدًا من إعدادات الخادم. تواصل مع مسؤول المنصة.";else if(low.includes("too many requests"))friendly="محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.";else if(low.includes("fetch")||low.includes("network"))friendly="تعذر الاتصال بخادم تسجيل الدخول. تحقق من الإنترنت وحاول مجددًا.";showAuthMessage(friendly,true);console.warn("JOKER sign-in failure:",error.code||"auth_error",raw);return;}
+  if(error){
+   const raw=String(error.message||""),low=raw.toLowerCase();let friendly="تعذر تسجيل الدخول. حاول مرة أخرى.";
+   if(low.includes("invalid login credentials")||low.includes("invalid_credentials"))friendly="رقم الهاتف أو كلمة المرور غير صحيحة. راجع البيانات وحاول مرة أخرى.";
+   else if(low.includes("email not confirmed"))friendly="تعذر تفعيل الحساب من إعدادات الخادم. تواصل مع مسؤول المنصة.";
+   else if(low.includes("too many requests"))friendly="محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.";
+   else if(low.includes("fetch")||low.includes("network"))friendly="الاتصال بالخادم غير مستقر. افحص الإنترنت وحاول مجددًا.";
+   showAuthMessage(friendly,true);console.warn("JOKER sign-in failure:",error.code||"auth_error",raw);return;
+  }
   currentUser=data.user;showScreen("appScreen");$("userLabel").textContent=currentUser.user_metadata?.phone||currentUser.email?.replace("@phone.joker.invalid","")||"حسابك";goPage("dashboard");try{await ensureProfile(currentUser);}catch(profileError){console.warn("JOKER profile sync deferred:",profileError);}await startUserExperience(currentUser);
- }catch(e){showAuthMessage("حدث خطأ في الاتصال. حاول مرة أخرى.",true);}
- finally{btn.disabled=false;btn.textContent=authMode==="signup"?"إنشاء الحساب":"تسجيل الدخول";}
+ }catch(e){console.error("JOKER auth flow error:",e);showAuthMessage("حصل خطأ غير متوقع أثناء الاتصال. حاول مرة أخرى بعد التأكد من الإنترنت.",true);}
+ finally{setAuthBusy(false);}
 }
-$("authSubmit").onclick=submitAuth;$("authPassword").addEventListener("keydown",e=>{if(e.key==="Enter")submitAuth();});
 async function loadConsents(user){
  const {data,error}=await db.from("user_consents").select("consent_key,granted").eq("user_id",user.id);
  if(error){toast("تعذر تحميل إعدادات الخصوصية.");return false;}
