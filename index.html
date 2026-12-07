@@ -338,7 +338,7 @@ async function submitAuth(){
    if(error||!data?.success){const already=error?.context?.status===409||data?.error==="account_exists";if(already){setAuthMode("login");$("authPhone").value=phone;showAuthMessage("الرقم مسجل بالفعل. سجّل الدخول بدل إنشاء حساب جديد.",true);$("authExistingLogin").style.display="block";return;}showAuthMessage(data?.message||"تعذر إنشاء الحساب. حاول مرة أخرى.",true);return;}
   }
   const {data,error}=await db.auth.signInWithPassword({email:internalEmail(phone),password});
-  if(error){showAuthMessage("تعذر تسجيل الدخول. راجع رقم الهاتف وكلمة المرور.",true);return;}
+  if(error){const raw=String(error.message||"");const low=raw.toLowerCase();let friendly="تعذر تسجيل الدخول. حاول مرة أخرى.";if(low.includes("invalid login credentials")||low.includes("invalid_credentials"))friendly="رقم الهاتف أو كلمة المرور غير صحيحة. تأكد من بيانات الحساب الذي أنشأته.";else if(low.includes("email not confirmed"))friendly="الحساب يحتاج تأكيدًا من إعدادات الخادم. تواصل مع مسؤول المنصة.";else if(low.includes("too many requests"))friendly="محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.";else if(low.includes("fetch")||low.includes("network"))friendly="تعذر الاتصال بخادم تسجيل الدخول. تحقق من الإنترنت وحاول مجددًا.";showAuthMessage(friendly,true);console.warn("JOKER sign-in failure:",error.code||"auth_error",raw);return;}
   currentUser=data.user;await ensureProfile(currentUser);await startUserExperience(currentUser);
  }catch(e){showAuthMessage("حدث خطأ في الاتصال. حاول مرة أخرى.",true);}
  finally{btn.disabled=false;btn.textContent=authMode==="signup"?"إنشاء الحساب":"تسجيل الدخول";}
