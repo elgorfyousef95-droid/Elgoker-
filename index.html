@@ -170,12 +170,46 @@ body{background:#07060b}#splash{background:#050409}
 @media(max-width:820px){.auth-wrap.auth-layout{grid-template-columns:1fr;max-width:470px;gap:10px}.auth-showcase{min-height:0;padding:0 4px 12px}.showcase-top{font-size:12px}.showcase-mark{width:43px;height:43px;border-radius:14px}.showcase-copy{display:none}.showcase-foot{display:none}.auth-card{padding:24px;border-radius:25px}.auth-card-head{margin-bottom:19px}.auth-tabs{margin-bottom:22px}}
 @media(max-width:420px){.auth-screen{padding:15px 12px}.auth-card{padding:20px 17px}.auth-card h2{font-size:22px}.auth-card-foot{font-size:7px;letter-spacing:.8px}.auth-overline{letter-spacing:1.5px}}
 
+
+/* JOKER LANDING — full-screen cinematic entry, separate from authentication */
+#splash{position:fixed;inset:0;z-index:1000;display:block;min-height:100svh;overflow:hidden;background:#050409}
+#splash .splash-bg{inset:0;background:linear-gradient(90deg,#050409f5 0%,#090611e8 38%,#0906119c 68%,#050409a8 100%),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2400&q=90') center/cover no-repeat;transform:scale(1.02);animation:landingDrift 18s ease-in-out infinite alternate}
+#splash .splash-bg:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 74% 48%,#9d35d52b,transparent 34%),url('joker.svg') 78% 48%/min(56vw,700px) auto no-repeat;opacity:.3;filter:drop-shadow(0 0 70px #a83dff);mix-blend-mode:screen}
+#splash .splash-bg:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#050409e8,transparent 22%,transparent 78%,#0504099c),repeating-linear-gradient(0deg,transparent 0 5px,#fff00007 6px,transparent 7px)}
+#splash .splash-grid{opacity:.42;background-size:70px 70px;mask-image:linear-gradient(90deg,#000,transparent 90%)}
+.landing-vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#05040955,transparent 60%),radial-gradient(ellipse at 48% 45%,transparent 20%,#05040975 100%)}
+.landing-content{position:relative;z-index:2;min-height:100svh;max-width:1500px;margin:auto;padding:clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:space-between}
+.landing-brand{display:flex;align-items:center;gap:12px;font-weight:950;letter-spacing:2.5px;font-size:14px}.landing-brand b{color:var(--green)}.landing-brand i{font-style:normal;color:#b7a9c5;font-size:9px;letter-spacing:2px;margin-right:9px;padding-right:15px;border-right:1px solid #ffffff33}
+.landing-brand-mark{width:44px;height:44px;border:1px solid #c78aff88;border-radius:14px;background:#160d20b8;display:grid;place-items:center;box-shadow:0 0 28px #a13ce344}.landing-brand-mark img{width:100%;height:100%;object-fit:contain;padding:3px}
+.landing-copy{width:min(650px,100%);margin:auto auto auto 0;padding:clamp(35px,8vh,90px) 0;align-self:flex-start}
+.landing-kicker{display:flex;align-items:center;gap:10px;color:#d9c6e9;font-size:12px;letter-spacing:1px}.landing-kicker span{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 16px var(--green)}
+.landing-copy h1{font-size:clamp(58px,10vw,126px);line-height:.98;letter-spacing:-3px;margin:22px 0;font-weight:1000;text-shadow:0 12px 55px #000b}.landing-copy h1 em{font-style:normal;color:var(--green);text-shadow:0 0 40px #b9f36e35}
+.landing-copy p{max-width:520px;color:#d0c6d9;font-size:clamp(13px,1.5vw,16px);line-height:2.1;margin:0}
+.landing-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:34px}.landing-enter{border:1px solid #d7b0ff88;border-radius:15px;padding:16px 24px;background:linear-gradient(110deg,#a43bd2,#7131a6 60%,#4d277c);box-shadow:0 12px 45px #8e36c655;color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;gap:24px;transition:transform .2s,box-shadow .2s}.landing-enter:hover{transform:translateY(-3px);box-shadow:0 18px 55px #8e36c688}.landing-enter span{font-size:20px;color:var(--green)}
+.landing-trust{color:#c4b8d0;font-size:10px;display:flex;align-items:center;gap:10px}.landing-trust span{color:var(--green);font-weight:900}.landing-trust b{width:4px;height:4px;border-radius:50%;background:#a78bb9}
+.landing-side-mark{position:absolute;right:7%;top:50%;transform:translateY(-50%);font-size:clamp(70px,13vw,180px);font-weight:1000;letter-spacing:8px;color:#fff0;-webkit-text-stroke:1px #f2dcff22;pointer-events:none}.landing-side-mark span{display:block;font-size:11px;letter-spacing:8px;text-align:center;color:#d6c4e21a;-webkit-text-stroke:0}
+.landing-footer{display:flex;justify-content:space-between;gap:15px;color:#8e829a;font-size:9px;letter-spacing:2px;border-top:1px solid #ffffff1c;padding-top:17px}.landing-footer span:first-child{color:#d4c2e2}
+@keyframes landingDrift{from{transform:scale(1.02) translateX(0)}to{transform:scale(1.12) translateX(-1.2%)}}
+/* Keep authentication feedback calm and integrated with the interface. */
+#authMessage.message.error{border-color:#9e75c766;background:#9e75c71a;color:#e3d1f4}
+#authMessage.message.success{border-color:#a9d66a66;background:#a9d66a12;color:#d7f5b0}
+@media(max-width:760px){#splash .splash-bg{background-position:58% center}#splash .splash-bg:before{background-position:70% 42%;background-size:95vw auto;opacity:.2}.landing-content{padding:25px 22px calc(22px + env(safe-area-inset-bottom))}.landing-brand{font-size:12px}.landing-brand i{font-size:7px}.landing-copy{margin:auto 0;padding:clamp(65px,13vh,120px) 0 45px}.landing-copy h1{font-size:clamp(58px,17vw,88px);letter-spacing:-2px}.landing-copy p{font-size:13px}.landing-actions{align-items:flex-start;flex-direction:column;gap:16px}.landing-enter{width:100%;justify-content:space-between}.landing-side-mark{right:-9%;top:43%;font-size:100px;opacity:.55}.landing-footer{font-size:7px;letter-spacing:1px}}
+@media(prefers-reduced-motion:reduce){#splash .splash-bg{animation:none}}
+
 </style>
 </head>
 <body>
-<div id="splash">
+<div id="splash" role="main" aria-label="الصفحة الرئيسية لجـوكر">
  <div class="splash-bg"></div><div class="splash-grid"></div>
- <div class="splash-content"><div class="joker-mark"><img src="joker.svg" alt="JOKER SECURITY"></div><h1>JOKER</h1><p>SECURITY · DIGITAL PROTECTION CENTER</p><div style="margin:-14px 0 24px;color:#d8c9e5;font-size:12px;letter-spacing:1px">الوعي هو خط الدفاع الأول</div><div class="splash-line"><span></span></div></div>
+ <div class="landing-vignette"></div>
+ <div class="landing-content">
+  <div class="landing-brand"><span class="landing-brand-mark"><img src="joker.svg" alt=""></span><span>JOKER <b>SECURITY</b></span><i> DIGITAL DEFENSE</i></div>
+  <div class="landing-copy"><div class="landing-kicker"><span></span> مركز الحماية الرقمية المتكامل</div><h1>خليك سابق<br><em>أي تهديد.</em></h1><p>مساحة واحدة لفحص الروابط، ومتابعة أمان حساباتك، ومراجعة أجهزة الدخول، وبناء عادات حماية رقمية أقوى.</p>
+   <div class="landing-actions"><button id="splashEnter" class="landing-enter" type="button">ابدأ رحلتك الآمنة <span>←</span></button><div class="landing-trust"><span>01</span> خصوصيتك أولويتنا <b></b> أدواتك في مكان واحد</div></div>
+  </div>
+  <div class="landing-side-mark" aria-hidden="true">JOKER<span>SECURITY</span></div>
+  <div class="landing-footer"><span>JOKER SECURITY</span><span>YOUR DIGITAL WORLD. UNDER YOUR CONTROL.</span></div>
+ </div>
 </div>
 
 <section id="authScreen" class="screen auth-screen">
@@ -524,12 +558,18 @@ async function syncSettings(){
 $("saveSettings").onclick=async()=>{if(await saveConsents($("settingHistory").checked,$("settingDevices").checked,$("settingChecklist").checked)){if(deviceRegistryConsent)await registerCurrentDevice();await renderMyDevices();await refreshHistory();await loadChecklist();updateStats();toast("تم حفظ إعدادات الخصوصية.");}};
 $("signOutBtn").onclick=async()=>{const {error}=await db.auth.signOut();if(error){toast("تعذر تسجيل الخروج.");return;}currentUser=null;scanHistoryConsent=deviceRegistryConsent=checklistConsent=false;showScreen("authScreen");setAuthMode("login");toast("تم تسجيل الخروج.");};
 async function boot(){
- await new Promise(resolve=>setTimeout(resolve,5000));
- $("splash").classList.add("hidden");
  const {data,error}=await db.auth.getSession();
- if(error||!data.session){showScreen("authScreen");return;}
- currentUser=data.session.user;await ensureProfile(currentUser);await startUserExperience(currentUser);
+ if(error||!data.session){$("splash").classList.remove("hidden");return;}
+ $("splash").classList.add("hidden");
+ currentUser=data.session.user;
+ try{await ensureProfile(currentUser);}catch(e){console.warn("Profile sync deferred:",e);}
+ await startUserExperience(currentUser);
 }
+$("splashEnter").addEventListener("click",()=>{
+ $("splash").classList.add("hidden");
+ showScreen("authScreen");
+ setAuthMode("login");
+});
 db.auth.onAuthStateChange((event,session)=>{
  if(event==="SIGNED_OUT"){currentUser=null;showScreen("authScreen");setAuthMode("login");}
 });
