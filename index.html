@@ -41,7 +41,7 @@
 <div class="section-head"><div><h2>ابدأ من هنا</h2><p>إجراءات بسيطة ترفع مستوى أمانك</p></div></div>
 <div class="two"><div class="panel"><h3>قاعدة ذهبية</h3><p>لا تدخل كلمة مرورك أو رمز التحقق في رابط وصلك برسالة. افتح التطبيق أو الموقع الرسمي بنفسك، وراجع الجلسات من إعدادات الحساب.</p><button class="secondary" data-go="emergency">عرض دليل الطوارئ</button></div><div class="panel"><h3>تذكير أمني</h3><p>لا يستطيع موقع ويب عادي فحص كل ملفات الهاتف أو اكتشاف كل أنواع التجسس. سنوضح دائمًا ما تم فحصه وما يحتاج مراجعة يدوية.</p></div></div>
 </section>
-<section id="scan" class="page"><button class="ghost back" data-go="home">← الرئيسية</button><div class="panel"><div class="eyebrow">LINK INSPECTOR</div><h2>فحص رابط مشبوه</h2><p>الصق الرابط هنا. سنفحص تركيب الرابط وبعض مؤشرات الخطر محليًا دون فتحه.</p><div class="row"><input id="urlInput" class="field" type="url" inputmode="url" placeholder="https://example.com" autocomplete="off"><button class="primary" id="scanBtn">افحص</button></div><div id="scanResult" aria-live="polite"></div><div class="notice">هذا فحص أولي للعلامات الظاهرة فقط، وليس فحصًا شاملًا لمحتوى الموقع أو ضمانًا بأنه آمن. لا تفتح الرابط لمجرد أن النتيجة لا تعرض تحذيرًا.</div></div></section>
+<section id="scan" class="page"><button class="ghost back" data-go="home">← الرئيسية</button><div class="panel"><div class="eyebrow">LINK INSPECTOR</div><h2>فحص رابط مشبوه</h2><p>الصق الرابط هنا. سنفحص تركيب الرابط وبعض مؤشرات الخطر محليًا دون فتحه.</p><div class="row"><input id="urlInput" class="field" type="url" inputmode="url" placeholder="https://example.com" autocomplete="off"><button class="primary" id="scanBtn">افحص</button></div><div id="scanResult" aria-live="polite"></div><div id="scanHistory" class="result hidden"></div><div class="notice">هذا فحص أولي للعلامات الظاهرة فقط، وليس فحصًا شاملًا لمحتوى الموقع أو ضمانًا بأنه آمن. لا تفتح الرابط لمجرد أن النتيجة لا تعرض تحذيرًا.</div></div></section>
 <section id="device" class="page"><button class="ghost back" data-go="home">← الرئيسية</button><div class="panel"><div class="eyebrow">DEVICE CHECKUP</div><h2>فحص معلومات الجهاز</h2><p>المعلومات التالية يتيحها المتصفح فقط، ولا تعني وحدها وجود اختراق.</p><div id="deviceInfo" class="result"></div><h3 style="margin-top:22px">مراجعة أمان الهاتف</h3><div class="checklist"><label class="check"><input type="checkbox"> راجعت التطبيقات المثبتة وحذفت غير المعروف منها.</label><label class="check"><input type="checkbox"> راجعت أذونات الكاميرا والميكروفون والموقع.</label><label class="check"><input type="checkbox"> ثبتت تحديثات النظام والتطبيقات.</label><label class="check"><input type="checkbox"> فعّلت قفل الشاشة والمصادقة الثنائية.</label><label class="check"><input type="checkbox"> راجعت التطبيقات التي لها صلاحية تسهيلات الاستخدام.</label></div></div></section>
 <section id="accounts" class="page"><button class="ghost back" data-go="home">← الرئيسية</button><div class="panel"><div class="eyebrow">ACCOUNT PROTECTION</div><h2>حماية حساباتك</h2><p>افتح صفحات الأمان الرسمية بنفسك. لا نطلب كلمة المرور أو رمز التحقق ولا نقرأ بيانات حسابك.</p><div id="accountLinks"></div></div></section>
 <section id="sessions" class="page"><button class="ghost back" data-go="home">← الرئيسية</button><div class="panel"><div class="eyebrow">ACTIVE SESSIONS</div><h2>مراجعة الأجهزة والجلسات</h2><p>اختر الخدمة لفتح صفحة الأجهزة المسجلة. راجع كل جهاز وسجّل الخروج من أي جلسة لا تعرفها.</p><div id="sessionLinks"></div><div class="notice">لا تسمح واجهات الويب العامة لنا بقراءة كل جلسات حساباتك تلقائيًا. بيانات الجلسات تظهر داخل الخدمة الرسمية بعد تسجيل دخولك هناك.</div></div></section>
@@ -87,4 +87,44 @@ const checks=["استخدم كلمة مرور فريدة لكل حساب مهم"
 const list=document.getElementById("mainChecklist");checks.forEach((t,i)=>{const l=document.createElement("label");l.className="check";const c=document.createElement("input");c.type="checkbox";c.dataset.i=i;c.checked=localStorage.getItem("joker-check-"+i)==="1";c.onchange=()=>{localStorage.setItem("joker-check-"+i,c.checked?"1":"0");updateProgress()};l.append(c,document.createTextNode(t));list.append(l)});function updateProgress(){const n=[...list.querySelectorAll("input")].filter(x=>x.checked).length;document.getElementById("progress").style.width=(n/checks.length*100)+"%";document.getElementById("progressText").textContent=n+" من "+checks.length+" مكتمل"}updateProgress();
 let installPrompt;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;document.getElementById("installBtn").classList.add("secondary")});document.getElementById("installBtn").onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}else alert("من قائمة المتصفح اختر: إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق.")};
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
-</script></body></html>
+</script>
+<script>
+async function refreshCloudHistory(){
+  const box=document.getElementById("scanHistory");
+  if(!currentUser){box.classList.add("hidden");return;}
+  const {data,error}=await db.from("url_scan_history").select("submitted_url,risk_level,scanned_at").eq("user_id",currentUser.id).order("scanned_at",{ascending:false}).limit(5);
+  if(error){box.textContent="تعذر تحميل سجل الفحص المحفوظ.";box.classList.remove("hidden");return;}
+  box.innerHTML="<b>آخر عمليات الفحص المحفوظة</b>"+(data.length?data.map(x=>"<div style='padding:7px 0;border-top:1px solid var(--line)'><span dir='ltr'>"+escapeCloudText(x.submitted_url)+"</span><br><small>"+new Date(x.scanned_at).toLocaleString("ar-EG")+" · "+x.risk_level+"</small></div>").join(""):"<p>لا يوجد سجل محفوظ بعد.</p>");
+  box.classList.remove("hidden");
+}
+function escapeCloudText(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+db.auth.onAuthStateChange((_event,session)=>{if(session?.user)setTimeout(()=>{refreshCloudHistory();loadCloudChecklist();},0);else document.getElementById("scanHistory").classList.add("hidden");});
+async function loadCloudChecklist(){
+  if(!currentUser)return;
+  const {data,error}=await db.from("security_checklists").select("item_key,is_completed").eq("user_id",currentUser.id).eq("checklist_key","baseline");
+  if(error){console.warn("Checklist sync:",error.message);return;}
+  data.forEach(row=>{const i=Number(row.item_key.replace("item_",""));const box=document.querySelector('#mainChecklist input[data-i="'+i+'"]');if(box){box.checked=row.is_completed;localStorage.setItem("joker-check-"+i,row.is_completed?"1":"0");}});
+  updateProgress();
+}
+document.getElementById("scanBtn").addEventListener("click",async()=>{
+  if(!currentUser)return;
+  const raw=document.getElementById("urlInput").value.trim();let parsed;
+  try{parsed=new URL(raw);}catch{return;}
+  const resultText=document.getElementById("scanResult").innerText;
+  const risk=resultText.includes("مؤشرات تحتاج مراجعة")?"medium":"unknown";
+  const {error}=await db.from("url_scan_history").insert({user_id:currentUser.id,submitted_url:parsed.href,risk_level:risk,findings:[resultText.slice(0,1200)]});
+  if(error)console.warn("Scan history save:",error.message);else refreshCloudHistory();
+});
+document.getElementById("mainChecklist").addEventListener("change",async(event)=>{
+  const box=event.target;if(!box.matches('input[type="checkbox"][data-i]')||!currentUser)return;
+  const {error}=await db.from("security_checklists").upsert({user_id:currentUser.id,checklist_key:"baseline",item_key:"item_"+box.dataset.i,is_completed:box.checked,updated_at:new Date().toISOString()},{onConflict:"user_id,checklist_key,item_key"});
+  if(error)console.warn("Checklist save:",error.message);
+});
+document.querySelectorAll('[data-go="device"]').forEach(button=>button.addEventListener("click",async()=>{
+  if(!currentUser)return;
+  const {error}=await db.from("device_check_history").insert({user_id:currentUser.id,device_label:navigator.userAgentData?.platform||navigator.platform||"Unknown",browser_name:navigator.userAgent.slice(0,250),platform_name:navigator.platform||"Unknown",security_notes:[]});
+  if(error)console.warn("Device check save:",error.message);
+}));
+</script>
+
+</body></html>
