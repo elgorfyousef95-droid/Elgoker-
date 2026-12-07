@@ -128,7 +128,28 @@ document.getElementById("aboutBtn").onclick=()=>go("about");
 function links(target,key){document.getElementById(target).innerHTML=services.map(s=>'<div class="service"><div><b>'+s.name+'</b><small>صفحة رسمية لإدارة الأمان</small></div><a class="link" href="'+s[key]+'" target="_blank" rel="noopener noreferrer">فتح الصفحة ↗</a></div>').join("");}
 links("accountLinks","url");links("sessionLinks","session");
 document.getElementById("deviceInfo").innerHTML='<b>نوع الجهاز:</b> '+(navigator.userAgentData?.platform||navigator.platform||"غير متاح")+'<br><b>المتصفح:</b> '+navigator.userAgent+'<br><b>الاتصال الآمن:</b> '+(location.protocol==="https:"?"HTTPS":"غير مشفر")+'<br><b>اللغة:</b> '+navigator.language+'<br><b>عدد أنوية المعالج المعلن:</b> '+(navigator.hardwareConcurrency||"غير متاح");
-document.getElementById("scanBtn").onclick=()=>{const raw=document.getElementById("urlInput").value.trim(),out=document.getElementById("scanResult");let u;try{u=new URL(raw)}catch{out.innerHTML='<div class="result bad">اكتب رابطًا صحيحًا يبدأ بـ https:// أو http://</div>';return}const flags=[];if(u.protocol!=="https:")flags.push("الرابط لا يستخدم HTTPS.");if(u.username||u.password)flags.push("يحتوي الرابط على بيانات دخول مضمنة.");if(u.hostname.includes("xn--"))flags.push("اسم النطاق يستخدم ترميزًا دوليًا قد يخفي تشابهًا بصريًا.");if(u.hostname.split(".").length>4)flags.push("اسم النطاق يحتوي على مستويات فرعية كثيرة.");if(/\d{1,3}(\.\d{1,3}){3}/.test(u.hostname))flags.push("الرابط يستخدم عنوان IP بدل اسم نطاق معروف.");if(u.hostname.length>55)flags.push("اسم النطاق طويل بشكل غير معتاد.");const suspicious=/(login|verify|secure|account|password|wallet|gift|free|update|confirm)/i.test(u.href);if(suspicious)flags.push("الرابط يتضمن كلمات شائعة في رسائل التصيد؛ هذا مؤشر وليس دليلًا.");out.innerHTML='<div class="result '+(flags.length?"warn":"good")+'"><b>'+(flags.length?"تم العثور على مؤشرات تحتاج مراجعة":"لم تظهر مؤشرات تركيبية واضحة")+'</b><br><span class="muted">'+u.hostname+'</span>'+(flags.length?'<ul>'+flags.map(f=>'<li>'+f+'</li>').join("")+'</ul>':'<p>هذا لا يثبت أن الموقع آمن؛ لم يتم فحص سمعة النطاق أو محتواه.</p>')+'</div>'};
+document.getElementById("scanBtn").onclick=async()=>{
+ const raw=document.getElementById("urlInput").value.trim(),out=document.getElementById("scanResult");let u;
+ try{u=new URL(raw)}catch{out.innerHTML='<div class="result bad">اكتب رابطًا صحيحًا يبدأ بـ https:// أو http://</div>';return}
+ if(!["http:","https:"].includes(u.protocol)){out.innerHTML='<div class="result bad">نوع الرابط غير مدعوم.</div>';return;}
+ const flags=[];
+ if(u.protocol!=="https:")flags.push("الرابط لا يستخدم HTTPS.");
+ if(u.username||u.password)flags.push("يحتوي الرابط على بيانات دخول مضمنة.");
+ if(u.hostname.includes("xn--"))flags.push("اسم النطاق يستخدم ترميزًا دوليًا قد يخفي تشابهًا بصريًا.");
+ if(u.hostname.split(".").length>4)flags.push("اسم النطاق يحتوي على مستويات فرعية كثيرة.");
+ if(/\\d{1,3}(\\.\\d{1,3}){3}/.test(u.hostname))flags.push("الرابط يستخدم عنوان IP بدل اسم نطاق معروف.");
+ if(u.hostname.length>55)flags.push("اسم النطاق طويل بشكل غير معتاد.");
+ const suspicious=/(login|verify|secure|account|password|wallet|gift|free|update|confirm)/i.test(u.href);
+ if(suspicious)flags.push("الرابط يتضمن كلمات شائعة في رسائل التصيد؛ هذا مؤشر وليس دليلًا.");
+ out.innerHTML='<div class="result warn"><b>جاري تحليل الرابط وفحص قاعدة بيانات التصيد...</b><br><span class="muted">'+escapeCloudText(u.hostname)+'</span></div>';
+ let reputation={risk:"unavailable",message:"لم تتوفر نتيجة قاعدة السمعة."};
+ try{const checked=await db.functions.invoke("url-reputation-scan",{body:{url:u.href}});if(!checked.error&&checked.data)reputation=checked.data;}catch(_e){}
+ const dangerous=reputation.risk==="high";
+ const riskClass=dangerous?"bad":flags.length?"warn":"good";
+ const headline=dangerous?"تحذير: الرابط مدرج ضمن مؤشرات التصيد":flags.length?"تم العثور على مؤشرات تحتاج مراجعة":"لم تظهر مؤشرات تركيبية واضحة";
+ out.innerHTML='<div class="result '+riskClass+'"><b>'+headline+'</b><br><span class="muted" dir="ltr">'+escapeCloudText(u.hostname)+'</span>'+(flags.length?'<ul>'+flags.map(f=>'<li>'+f+'</li>').join("")+'</ul>':'')+'<p>'+escapeCloudText(reputation.message||"")+'</p><small class="muted">مصدر السمعة: '+escapeCloudText(reputation.provider||"غير متاح")+' · نتيجة السمعة: '+(reputation.risk==="high"?"خطر":reputation.risk==="unknown"?"لا يوجد تطابق (ليس ضمان أمان)":"غير متاحة")+'</small></div>';
+ if(currentUser&&securityConsentGranted){const level=dangerous?"high":flags.length?"medium":"unknown";const {error}=await db.from("url_scan_history").insert({user_id:currentUser.id,submitted_url:u.href,risk_level:level,findings:[headline,...flags,reputation.message||""]});if(!error)refreshCloudHistory();}
+};
 const checks=["استخدم كلمة مرور فريدة لكل حساب مهم","فعّلت المصادقة الثنائية أو Passkeys","راجعت الأجهزة والجلسات المسجلة","أوقفت التطبيقات المرتبطة غير المعروفة","حدّثت الهاتف والتطبيقات","راجعت أذونات التطبيقات الحساسة","أعددت وسيلة استرداد آمنة للحسابات","فعّلت قفل الشاشة وتشفير الجهاز"];
 const list=document.getElementById("mainChecklist");checks.forEach((t,i)=>{const l=document.createElement("label");l.className="check";const c=document.createElement("input");c.type="checkbox";c.dataset.i=i;c.checked=localStorage.getItem("joker-check-"+i)==="1";c.onchange=()=>{localStorage.setItem("joker-check-"+i,c.checked?"1":"0");updateProgress()};l.append(c,document.createTextNode(t));list.append(l)});function updateProgress(){const n=[...list.querySelectorAll("input")].filter(x=>x.checked).length;document.getElementById("progress").style.width=(n/checks.length*100)+"%";document.getElementById("progressText").textContent=n+" من "+checks.length+" مكتمل"}updateProgress();
 let installPrompt;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;document.getElementById("installBtn").classList.add("secondary")});document.getElementById("installBtn").onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}else alert("من قائمة المتصفح اختر: إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق.")};
@@ -153,13 +174,7 @@ async function loadCloudChecklist(){
   data.forEach(row=>{const i=Number(row.item_key.replace("item_",""));const box=document.querySelector('#mainChecklist input[data-i="'+i+'"]');if(box){box.checked=row.is_completed;localStorage.setItem("joker-check-"+i,row.is_completed?"1":"0");}});
   updateProgress();
 }
-document.getElementById("scanBtn").addEventListener("click",async()=>{
-  if(!currentUser)return;
-  const raw=document.getElementById("urlInput").value.trim();let parsed;
-  try{parsed=new URL(raw);}catch{return;}
-  const resultText=document.getElementById("scanResult").innerText;
-  const risk=resultText.includes("مؤشرات تحتاج مراجعة")?"medium":"unknown";
-  const {error}=await db.from("url_scan_history").insert({user_id:currentUser.id,submitted_url:parsed.href,risk_level:risk,findings:[resultText.slice(0,1200)]});
+
   if(error)console.warn("Scan history save:",error.message);else refreshCloudHistory();
 });
 document.getElementById("mainChecklist").addEventListener("change",async(event)=>{
