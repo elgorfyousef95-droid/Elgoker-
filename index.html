@@ -122,17 +122,47 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 @media(max-width:760px){.app-shell{display:block}.sidebar{display:none}.main-area{padding:14px 13px 105px}.mobile-nav{display:block}.topbar{margin-bottom:16px}.welcome-banner{padding:22px;min-height:250px}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.feature-card{padding:14px;min-height:150px}.feature-card p{font-size:10px}.info-grid{grid-template-columns:1fr}.scan-input-row{flex-direction:column}.scan-input-row button{width:100%}.panel{padding:16px}.stats-grid{gap:8px}.stat-card{padding:13px}.stat-card b{font-size:21px}}
 @media(max-width:390px){.feature-grid{gap:8px}.feature-card{padding:12px}.feature-icon{width:38px;height:38px}.topbar-title b{font-size:15px}.user-chip{max-width:48%}.welcome-banner h1{font-size:27px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* JOKER CINEMATIC VISUAL SYSTEM */
+:root{--bg:#07060b;--panel:#111019;--panel2:#191521;--line:#403044;--text:#fbf8ff;--muted:#b5aabd;--purple:#bd73ff;--purple2:#6d2bb5;--green:#c7f36a;--red:#ff526f;--gold:#f6c86f}
+body{background:#07060b}#splash{background:#050409}
+.splash-bg{background:radial-gradient(ellipse at 50% 42%,#8c1c5530,transparent 27%),radial-gradient(ellipse at 18% 70%,#8c3dce36,transparent 35%),linear-gradient(115deg,#050409f5 4%,#120817d9 47%,#070b0af0 100%),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2200&q=90') center/cover;transform:scale(1.08);animation:splashZoom 7s cubic-bezier(.2,.7,.2,1) forwards}
+.splash-bg:before{content:'';position:absolute;inset:-5%;background:url('joker-mask.svg') center 48%/min(68vw,580px) auto no-repeat;opacity:.22;filter:drop-shadow(0 0 45px #a73cff);animation:maskReveal 7s ease both}
+.splash-bg:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 4px,#fff00008 5px,transparent 6px),linear-gradient(90deg,transparent 48%,#bdf36a12 50%,transparent 52%);mix-blend-mode:screen;opacity:.65}
+.splash-grid{background-image:linear-gradient(#c58aff10 1px,transparent 1px),linear-gradient(90deg,#c58aff10 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at center,#000 0,transparent 78%)}
+.joker-mark{width:clamp(118px,22vw,164px);height:clamp(118px,22vw,164px);border-radius:38px;border:1px solid #d7a5ff99;background:linear-gradient(145deg,#31123cbb,#0b0b12dd);box-shadow:0 0 100px #a03cff55,inset 0 0 50px #b8f36a0c;overflow:hidden}.joker-mark img{width:92%;height:92%;object-fit:contain;filter:drop-shadow(0 0 24px #a943ff88)}
+.splash-content{animation:cinemaIn 1.2s cubic-bezier(.2,.8,.2,1) both}.splash-content h1{font-size:clamp(38px,8vw,72px);letter-spacing:clamp(5px,1.2vw,12px);text-shadow:0 8px 35px #9b32d477}.splash-content p{font-size:clamp(10px,1.6vw,13px);letter-spacing:3.5px;color:#e1d4eb}
+@keyframes maskReveal{0%{opacity:0;transform:scale(.82) rotate(-5deg);filter:blur(12px)}35%{opacity:.25;filter:blur(0)}100%{opacity:.18;transform:scale(1.06) rotate(0)}}@keyframes cinemaIn{0%{opacity:0;transform:translateY(30px) scale(.96);filter:blur(8px)}100%{opacity:1;transform:none;filter:blur(0)}}
+.auth-screen{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 82% 18%,#a43fda38,transparent 34%),radial-gradient(ellipse at 10% 85%,#b2e84a17,transparent 32%),linear-gradient(115deg,#050409f4,#100815e9 54%,#070b0af2),url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=2200&q=90') center/cover}
+.auth-screen:before{content:'';position:absolute;z-index:-1;inset:0;background:url('joker-mask.svg') 8% 50%/min(44vw,470px) auto no-repeat;opacity:.11;filter:drop-shadow(0 0 35px #a23dff)}
+.auth-wrap{animation:cinemaIn .75s ease both}.auth-brand .brand-symbol{width:82px;height:82px;border-radius:26px;background:linear-gradient(145deg,#26102f,#0b0a10);border:1px solid #bd73ff99;box-shadow:0 0 55px #9b37e344;overflow:hidden}.brand-symbol img{width:100%;height:100%;object-fit:contain;padding:4px}
+.auth-brand h1{font-size:clamp(23px,5vw,30px);letter-spacing:2.5px;text-shadow:0 5px 28px #a33cff55}.auth-brand p{color:#d1c2dc}.auth-card{border:1px solid #b777ff66;border-radius:30px;background:linear-gradient(145deg,#17101fef,#09080ef2);box-shadow:0 30px 110px #000c,0 0 45px #9d45d21a;backdrop-filter:blur(24px)}
+.field{background:#08070d;border-color:#594263;border-radius:15px;min-height:51px}.field:focus{border-color:#d08aff;box-shadow:0 0 0 3px #bd73ff25,0 0 22px #a63cff22}.primary{background:linear-gradient(110deg,#a944dc,#7130ad 55%,#51247e);box-shadow:0 10px 32px #8b35c755;border:1px solid #d7a0ff44}
+#appScreen{background:radial-gradient(ellipse at 10% 0%,#6e28a622,transparent 28%),radial-gradient(ellipse at 95% 75%,#9abf3510,transparent 25%),#08070d}.sidebar{background:linear-gradient(180deg,#0b0812f5,#08090cf5);border-left-color:#3a2947}.brand-symbol{overflow:hidden}.brand-symbol img{width:100%;height:100%;object-fit:contain;padding:3px}.user-avatar{overflow:hidden;background:linear-gradient(145deg,#24102f,#0b0a10);border:1px solid #bd73ff77}.user-avatar img{width:100%;height:100%;object-fit:contain;padding:2px}
+.main-area{background:radial-gradient(ellipse at 75% 10%,#7c2ba80c,transparent 30%)}.topbar{padding:10px 4px 15px;border-bottom:1px solid #302339}.user-chip{background:#110d18;border-color:#563d65}
+.welcome-banner{border:1px solid #b46cff77;background:linear-gradient(100deg,#09070ff2 0%,#130b1ee8 52%,#090c0bf2 100%),url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85') center/cover;box-shadow:0 22px 70px #0008,0 0 45px #8b31bc16}.welcome-banner:before{content:'';position:absolute;inset:0;background:url('joker-mask.svg') 90% 50%/min(32vw,340px) auto no-repeat;opacity:.19;filter:drop-shadow(0 0 30px #a53aff)}
+.page{position:relative;padding:10px;border:1px solid #3b2b48;border-radius:25px;overflow:hidden;min-height:420px;background-position:center;background-size:cover}.page:before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(135deg,#09070cf0,#0d0a12e8)}.page>*{position:relative;z-index:1}
+#page-dashboard{background-image:linear-gradient(135deg,#09070ce8,#0b090fe8),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1600&q=80')}
+#page-scanner{background-image:linear-gradient(135deg,#09070ce8,#0b090fe8),url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=80')}
+#page-accounts{background-image:linear-gradient(135deg,#09070ce8,#0b090fe8),url('https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1600&q=80')}
+#page-devices,#page-devicecheck{background-image:linear-gradient(135deg,#09070ce8,#0b090fe8),url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=80')}
+#page-checklist,#page-emergency{background-image:linear-gradient(135deg,#09070ce8,#0b090fe8),url('https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=1600&q=80')}
+#page-settings{background-image:linear-gradient(135deg,#09070ce8,#0b090fe8),url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80')}
+.panel,.stat-card,.feature-card{background:linear-gradient(145deg,#17121fef,#0b0a10f2);border-color:#493653;box-shadow:0 14px 40px #0005}.feature-card{overflow:hidden;min-height:168px;border-radius:21px}
+.feature-card:before{content:'';position:absolute;inset:0;opacity:.13;background-position:center;background-size:cover;transition:.3s}.feature-card:nth-child(1):before{background-image:url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=75')}.feature-card:nth-child(2):before{background-image:url('https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=600&q=75')}.feature-card:nth-child(3):before{background-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=75')}.feature-card:nth-child(4):before{background-image:url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=75')}.feature-card:nth-child(5):before{background-image:url('https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=600&q=75')}.feature-card:nth-child(6):before{background-image:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=75')}.feature-card>*{position:relative;z-index:1}
+.feature-card:hover{border-color:#bd73ff;transform:translateY(-3px);box-shadow:0 18px 48px #8b36bd22}.feature-icon{background:linear-gradient(145deg,#a847db35,#c7f36a18);border:1px solid #bd73ff55;color:#e5c9ff}.account-card{border-color:#493653}.mobile-nav{background:#0a0811f5;border-top-color:#50345d;box-shadow:0 -12px 40px #0008}.mobile-nav button.active{background:linear-gradient(120deg,#a847db26,#c7f36a12);color:#d9ff94}.toast{background:#1b1224;border-color:#bd73ff88}#authExistingLogin{display:none}
+@media(max-width:760px){.page{padding:8px;border-radius:21px}.auth-screen:before{background-position:center 8%;background-size:min(74vw,350px);opacity:.075}.splash-bg:before{background-size:min(92vw,480px) auto;background-position:center 42%}.welcome-banner:before{background-position:90% 15%;background-size:220px auto}.feature-card{min-height:155px}}
+@media(prefers-reduced-motion:reduce){.splash-bg:before,.splash-content,.auth-wrap{animation:none!important}}
 </style>
 </head>
 <body>
 <div id="splash">
  <div class="splash-bg"></div><div class="splash-grid"></div>
- <div class="splash-content"><div class="joker-mark">J</div><h1>JOKER</h1><p>SECURITY · DIGITAL PROTECTION CENTER</p><div class="splash-line"><span></span></div></div>
+ <div class="splash-content"><div class="joker-mark"><img src="joker-mask.svg" alt="JOKER SECURITY"></div><h1>JOKER</h1><p>SECURITY · DIGITAL PROTECTION CENTER</p><div class="splash-line"><span></span></div></div>
 </div>
 
 <section id="authScreen" class="screen auth-screen">
  <div class="auth-wrap">
-  <div class="auth-brand"><div class="brand-symbol">J</div><h1>JOKER SECURITY</h1><p>مساحتك الخاصة للحماية الرقمية</p></div>
+  <div class="auth-brand"><div class="brand-symbol"><img src="joker-mask.svg" alt="JOKER"></div><h1>JOKER SECURITY</h1><p>مساحتك الخاصة للحماية الرقمية</p></div>
   <div class="auth-card">
    <div class="auth-tabs"><button id="loginTab" class="active" type="button">تسجيل الدخول</button><button id="signupTab" type="button">إنشاء حساب</button></div>
    <div class="eyebrow" id="authEyebrow">WELCOME BACK</div>
@@ -144,7 +174,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
    <input id="authPassword" class="field" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور">
    <div id="authConfirmWrap" class="hidden"><label class="field-label" for="authConfirm">تأكيد كلمة المرور</label><input id="authConfirm" class="field" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور"></div>
    <button id="authSubmit" class="primary block" type="button">تسجيل الدخول</button>
-   <div id="authMessage" class="message hidden" role="status" aria-live="polite"></div>
+   <div id="authMessage" class="message hidden" role="status" aria-live="polite"></div><button id="authExistingLogin" class="secondary block" type="button">الانتقال لتسجيل الدخول</button>
    <p class="auth-note">لا نطلب بريدًا إلكترونيًا أو رمز SMS. لا تشارك كلمة مرورك مع أي شخص.</p>
   </div>
   <p class="auth-note">JOKER SECURITY · YOUR PRIVACY, YOUR CONTROL</p>
@@ -153,7 +183,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 
 <section id="onboardingScreen" class="screen auth-screen">
  <div class="auth-wrap" style="width:min(620px,100%)">
-  <div class="auth-brand"><div class="brand-symbol">J</div><h1>أهلًا بك في جوكر</h1><p>جهّز مركز الحماية بالطريقة التي تناسبك</p></div>
+  <div class="auth-brand"><div class="brand-symbol"><img src="joker-mask.svg" alt="JOKER"></div><h1>أهلًا بك في جوكر</h1><p>جهّز مركز الحماية بالطريقة التي تناسبك</p></div>
   <div class="auth-card">
    <div class="eyebrow">YOUR SECURITY SETTINGS</div><h2 style="margin:10px 0">اختيارات الخصوصية والصلاحيات</h2>
    <p class="muted" style="font-size:12px;line-height:1.9">حدد ما تريد تفعيله. يمكنك رفض أي اختيار، وتغيير قراراتك لاحقًا من الإعدادات.</p>
@@ -170,7 +200,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 <section id="appScreen" class="screen">
  <div class="app-shell">
   <aside class="sidebar">
-   <div class="brand"><div class="brand-symbol">J</div><div><b>JOKER SECURITY</b><small>PERSONAL SECURITY CENTER</small></div></div>
+   <div class="brand"><div class="brand-symbol"><img src="joker-mask.svg" alt="JOKER"></div><div><b>JOKER SECURITY</b><small>PERSONAL SECURITY CENTER</small></div></div>
    <div><div class="nav-label">MAIN MENU</div><nav class="side-nav">
     <button class="nav-btn active" data-page="dashboard"><span class="nav-ico">⌂</span>لوحة التحكم</button>
     <button class="nav-btn" data-page="scanner"><span class="nav-ico">⌕</span>فحص الروابط</button>
@@ -184,7 +214,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
    <div class="side-bottom"><b style="font-size:12px">حماية بوعي</b><small>نوضح لك ما يمكن فحصه فعليًا وما يحتاج مراجعة من التطبيق الرسمي.</small></div>
   </aside>
   <main class="main-area">
-   <header class="topbar"><div class="topbar-title"><small id="topEyebrow">JOKER SECURITY / OVERVIEW</small><b id="pageTitle">لوحة التحكم</b></div><div class="user-chip"><div class="user-avatar">J</div><span id="userLabel">حسابك محمي</span></div></header>
+   <header class="topbar"><div class="topbar-title"><small id="topEyebrow">JOKER SECURITY / OVERVIEW</small><b id="pageTitle">لوحة التحكم</b></div><div class="user-chip"><div class="user-avatar"><img src="joker-mask.svg" alt=""></div><span id="userLabel">حسابك محمي</span></div></header>
 
    <section class="page active" id="page-dashboard">
     <div class="welcome-banner"><div class="banner-content"><div class="eyebrow">YOUR DIGITAL SHIELD</div><h1>أمانك الرقمي<br><span style="color:var(--green)">تحت سيطرتك</span></h1><p>مركز واحد لمراجعة الروابط، وأجهزة الدخول، وخطوات حماية حساباتك. ابدأ بالفحص أو راجع أمان حساباتك.</p><div class="banner-actions"><button class="primary" data-open-page="scanner">افحص رابطًا الآن</button><button class="secondary" data-open-page="accounts">راجع حساباتك</button></div></div></div>
