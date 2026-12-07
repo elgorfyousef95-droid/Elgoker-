@@ -357,7 +357,7 @@ function populateOnboarding(){ $("onHistory").checked=scanHistoryConsent;$("onDe
 async function startUserExperience(user){
  currentUser=user;$("userLabel").textContent=user.user_metadata?.phone||user.email?.replace("@phone.joker.invalid","")||"حسابك";$("accountIdentifier").textContent="رقم الدخول: "+(user.user_metadata?.phone||user.email?.replace("@phone.joker.invalid","")||"—");
  const complete=await loadConsents(user);
- if(!complete){populateOnboarding();showScreen("onboardingScreen");return;}
+ if(!complete){populateOnboarding();showScreen("appScreen");await afterLogin();return;}
  showScreen("appScreen");await afterLogin();
 }
 async function saveConsents(history,devices,checklist){
